@@ -10,6 +10,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.ticker import PercentFormatter
+from scipy.stats import lognorm
 
 from config import (
     S0,
@@ -22,6 +23,11 @@ from config import (
     VOLATILITY_SCENARIOS,
     MATURITY_SCENARIOS,
     FIGURES_DIR,
+    PHYSICAL_DRIFT,
+    N_PATHS,
+    N_STEPS,
+    RANDOM_SEED,
+    TRADING_DAYS,
 )
 
 from black_scholes import (
@@ -31,6 +37,7 @@ from black_scholes import (
     black_scholes_vega,
 )
 
+from gbm_simulation import simulate_gbm_paths
 
 # --------------------------------------------------
 # 1. Visualization style
@@ -537,7 +544,593 @@ def plot_option_greeks_profiles():
 
 
 # --------------------------------------------------
-# 5. Main execution
+# 5. Shared GBM visualization data
+# --------------------------------------------------
+
+def prepare_gbm_visualization_data():
+    """
+    Generate shared simulation data for GBM figures.
+
+    Full price matrices are used to calculate empirical
+    percentile envelopes and terminal distributions.
+
+    Only the data required for visualization are retained
+    to reduce memory consumption.
+    """
+
+    measures = {
+        "Risk-neutral (Q)": {
+            "drift": RISK_FREE_RATE - DIVIDEND_YIELD,
+            "color": BLUE,
+        },
+        "Physical (P)": {
+            "drift": PHYSICAL_DRIFT - DIVIDEND_YIELD,
+            "color": GOLD,
+        },
+    }
+
+    # Select the same path indices under both measures
+    sample_rng = np.random.default_rng(RANDOM_SEED)
+
+    sample_indices = sample_rng.choice(
+        N_PATHS,
+        size=min(200, N_PATHS),
+        replace=False,
+    )
+
+    visualization_data = {}
+
+    for measure, settings in measures.items():
+
+        drift = settings["drift"]
+
+        time_grid, paths = simulate_gbm_paths(
+            S0=S0,
+            T=T,
+            drift=drift,
+            sigma=VOLATILITY,
+            n_paths=N_PATHS,
+            n_steps=N_STEPS,
+            seed=RANDOM_SEED,
+        )
+
+        # Empirical pointwise percentile envelope
+        p05, p95 = np.percentile(
+            paths,
+            [5, 95],
+            axis=0,
+        )
+
+        # Analytical expected asset price
+        theoretical_mean = S0 * np.exp(
+            drift * time_grid
+        )
+
+        visualization_data[measure] = {
+            "drift": drift,
+            "color": settings["color"],
+            "time_grid": time_grid,
+            "sample_paths": paths[sample_indices].copy(),
+            "terminal_prices": paths[:, -1].copy(),
+            "p05": p05,
+            "p95": p95,
+            "theoretical_mean": theoretical_mean,
+        }
+
+        # Release the full simulation matrix
+        del paths
+
+    return visualization_data
+
+
+# --------------------------------------------------
+# 6. Figure 01: GBM simulated asset price paths
+# --------------------------------------------------
+
+def plot_gbm_price_paths(visualization_data):
+    """
+    Compare simulated asset price dynamics under
+    risk-neutral and physical probability measures.
+    """
+
+    fig, axes = plt.subplots(
+        nrows=2,
+        ncols=1,
+        figsize=(9, 8),
+        sharex=True,
+        sharey=True,
+    )
+
+    panel_labels = ["A", "B"]
+
+    # Shared axis limits across both measures
+    y_min = min(
+        data["sample_paths"].min()
+        for data in visualization_data.values()
+    )
+
+    y_max = max(
+        data["sample_paths"].max()
+        for data in visualization_data.values()
+    )
+
+    y_min = min(
+        y_min,
+        min(
+            data["p05"].min()
+            for data in visualization_data.values()
+        ),
+    )
+
+    y_max = max(
+        y_max,
+        max(
+            data["p95"].max()
+            for data in visualization_data.values()
+        ),
+    )
+
+    y_padding = 0.04 * (y_max - y_min)
+
+    for ax, panel, (measure, data) in zip(
+        axes,
+        panel_labels,
+        visualization_data.items(),
+    ):
+
+        color = data["color"]
+
+        trading_days = (
+            data["time_grid"] * TRADING_DAYS
+        )
+
+        # Empirical 90% pointwise price envelope
+        ax.fill_between(
+            trading_days,
+            data["p05"],
+            data["p95"],
+            color=color,
+            alpha=0.18,
+            label="90% pointwise empirical envelope",
+            zorder=1,
+        )
+
+        # Sampled simulation paths
+        ax.plot(
+            trading_days,
+            data["sample_paths"].T,
+            color=color,
+            linewidth=0.45,
+            alpha=0.13,
+            zorder=2,
+        )
+
+        # Percentile boundaries
+        ax.plot(
+            trading_days,
+            data["p05"],
+            color=color,
+            linestyle="--",
+            linewidth=1.0,
+            alpha=0.9,
+            zorder=3,
+        )
+
+        ax.plot(
+            trading_days,
+            data["p95"],
+            color=color,
+            linestyle="--",
+            linewidth=1.0,
+            alpha=0.9,
+            zorder=3,
+        )
+
+        # Initial price reference
+        ax.axhline(
+            S0,
+            color=MUTED,
+            linestyle=":",
+            linewidth=0.9,
+            alpha=0.6,
+        )
+
+        # Theoretical expected asset price
+        ax.plot(
+            trading_days,
+            data["theoretical_mean"],
+            color=TEXT,
+            linewidth=2.0,
+            label="Theoretical mean",
+            zorder=4,
+        )
+
+        # Terminal expected price marker
+        terminal_mean = data["theoretical_mean"][-1]
+
+        ax.scatter(
+            trading_days[-1],
+            terminal_mean,
+            color=TEXT,
+            s=22,
+            zorder=5,
+        )
+
+        ax.annotate(
+            f"${terminal_mean:.2f}",
+            xy=(
+                trading_days[-1],
+                terminal_mean,
+            ),
+            xytext=(-8, 10),
+            textcoords="offset points",
+            ha="right",
+            fontsize=9,
+            color=TEXT,
+            fontweight="bold",
+        )
+
+        style_axis(ax)
+
+        ax.set_title(
+            f"{panel}. {measure} | "
+            f"Drift = {data['drift']:.0%}",
+            loc="left",
+            fontsize=11,
+            fontweight="bold",
+            pad=10,
+        )
+
+        ax.set_ylabel(
+            "Asset Price ($)",
+            fontsize=10,
+        )
+
+        ax.set_ylim(
+            max(0, y_min - y_padding),
+            y_max + y_padding,
+        )
+
+        ax.set_xlim(
+            0,
+            trading_days[-1] * 1.02,
+        )
+
+        ax.legend(
+            loc="upper left",
+            fontsize=8,
+            labelcolor=MUTED,
+            handlelength=2.5,
+        )
+
+    axes[-1].set_xlabel(
+        "Trading Days",
+        fontsize=10,
+        labelpad=10,
+    )
+
+    axes[-1].set_xticks(
+        np.linspace(
+            0,
+            T * TRADING_DAYS,
+            5,
+        )
+    )
+
+    # Figure title
+    fig.text(
+        0.12,
+        0.95,
+        "GBM Simulated Asset Price Paths",
+        fontsize=18,
+        fontweight="bold",
+        color=TEXT,
+    )
+
+    fig.text(
+        0.12,
+        0.915,
+        (
+            f"{N_PATHS:,} paths per measure | "
+            f"Initial spot = ${S0:.0f} | "
+            f"Volatility = {VOLATILITY:.0%} | "
+            f"Horizon = {T:g} year"
+        ),
+        fontsize=10,
+        color=MUTED,
+    )
+
+    # Footer
+    fig.text(
+        0.12,
+        0.035,
+        (
+            f"{min(200, N_PATHS)} sampled paths per panel | "
+            "Envelope calculated from all simulated paths"
+        ),
+        fontsize=8,
+        color=MUTED,
+    )
+
+    fig.text(
+        0.12,
+        0.018,
+        (
+            "Common random numbers are used across "
+            "both probability measures."
+        ),
+        fontsize=8,
+        color=MUTED,
+    )
+
+    fig.subplots_adjust(
+        left=0.12,
+        right=0.95,
+        top=0.86,
+        bottom=0.11,
+        hspace=0.30,
+    )
+
+    save_figure(
+        fig,
+        "01_gbm_price_paths.png",
+    )
+
+# --------------------------------------------------
+# 7. Figure 02: Terminal price distribution
+# --------------------------------------------------
+
+def plot_terminal_price_distribution(visualization_data):
+    """
+    Compare simulated terminal asset price distributions
+    with theoretical GBM lognormal densities.
+    """
+
+    fig, axes = plt.subplots(
+        nrows=2,
+        ncols=1,
+        figsize=(9, 8),
+        sharex=True,
+        sharey=True,
+    )
+
+    panel_labels = ["A", "B"]
+
+    # Common histogram bins and x-axis range
+    all_terminal_prices = np.concatenate([
+        data["terminal_prices"]
+        for data in visualization_data.values()
+    ])
+
+    x_min = all_terminal_prices.min()
+    x_max = all_terminal_prices.max()
+
+    bins = np.linspace(
+        x_min,
+        x_max,
+        81,
+    )
+
+    price_grid = np.linspace(
+        x_min,
+        x_max,
+        500,
+    )
+
+    for ax, panel, (measure, data) in zip(
+        axes,
+        panel_labels,
+        visualization_data.items(),
+    ):
+
+        terminal_prices = data["terminal_prices"]
+        drift = data["drift"]
+        color = data["color"]
+
+        # Theoretical lognormal parameters
+        log_std = VOLATILITY * np.sqrt(T)
+
+        log_mean = (
+            np.log(S0)
+            + (drift - 0.5 * VOLATILITY**2) * T
+        )
+
+        theoretical_pdf = lognorm.pdf(
+            price_grid,
+            s=log_std,
+            scale=np.exp(log_mean),
+        )
+
+        simulated_mean = np.mean(
+            terminal_prices
+        )
+
+        theoretical_mean = S0 * np.exp(
+            drift * T
+        )
+
+        probability_of_loss = np.mean(
+            terminal_prices < S0
+        )
+
+        relative_mean_error = (
+            simulated_mean / theoretical_mean - 1
+        )
+
+        # Simulated probability density
+        ax.hist(
+            terminal_prices,
+            bins=bins,
+            density=True,
+            color=color,
+            alpha=0.70,
+            edgecolor=PANEL,
+            linewidth=0.35,
+            label="Simulated density",
+        )
+
+        # Theoretical lognormal PDF
+        ax.plot(
+            price_grid,
+            theoretical_pdf,
+            color=TEXT,
+            linewidth=2.0,
+            label="Theoretical lognormal PDF",
+            zorder=3,
+        )
+
+        # Simulated mean reference
+        ax.axvline(
+            simulated_mean,
+            color=TEAL,
+            linestyle="--",
+            linewidth=1.4,
+            label="Simulated mean",
+            zorder=4,
+        )
+
+        # Initial spot reference
+        ax.axvline(
+            S0,
+            color=TERRACOTTA,
+            linestyle=":",
+            linewidth=1.5,
+            label="Initial spot",
+            zorder=4,
+        )
+
+        # Summary statistics
+        statistics_text = (
+            f"Simulated mean: ${simulated_mean:.2f}\n"
+            f"Theoretical mean: ${theoretical_mean:.2f}\n"
+            f"Relative mean error: "
+            f"{relative_mean_error:+.4%}\n"
+            f"P(terminal price < initial spot): "
+            f"{probability_of_loss:.2%}"
+        )
+
+        ax.text(
+            0.98,
+            0.94,
+            statistics_text,
+            transform=ax.transAxes,
+            ha="right",
+            va="top",
+            fontsize=8.5,
+            color=MUTED,
+            linespacing=1.6,
+            bbox={
+                "facecolor": BG,
+                "edgecolor": GRID,
+                "boxstyle": "round,pad=0.5",
+                "alpha": 0.9,
+            },
+        )
+
+        style_axis(ax)
+
+        ax.set_title(
+            f"{panel}. {measure} | "
+            f"Drift = {drift:.0%}",
+            loc="left",
+            fontsize=11,
+            fontweight="bold",
+            pad=10,
+        )
+
+        ax.set_ylabel(
+            "Probability Density",
+            fontsize=10,
+        )
+
+        ax.set_ylim(bottom=0)
+
+        ax.set_xlim(
+            x_min,
+            x_max,
+        )
+
+    axes[-1].set_xlabel(
+        "Terminal Asset Price ($)",
+        fontsize=10,
+        labelpad=10,
+    )
+
+    # Figure title
+    fig.text(
+        0.12,
+        0.955,
+        "Terminal Asset Price Distribution",
+        fontsize=18,
+        fontweight="bold",
+        color=TEXT,
+    )
+
+    fig.text(
+        0.12,
+        0.92,
+        (
+            "Monte Carlo simulation vs. theoretical "
+            f"lognormal density | {N_PATHS:,} paths per measure"
+        ),
+        fontsize=10,
+        color=MUTED,
+    )
+
+    # Shared legend
+    handles, labels = (
+        axes[0].get_legend_handles_labels()
+    )
+
+    from matplotlib.patches import Patch
+
+    handles[0] = Patch(
+        facecolor=MUTED,
+        edgecolor="none",
+        alpha=0.7,
+    )
+
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        bbox_to_anchor=(0.53, 0.895),
+        ncol=4,
+        fontsize=8,
+        labelcolor=MUTED,
+        handlelength=2.0,
+        columnspacing=1.5,
+    )
+
+    # Footer
+    fig.text(
+        0.12,
+        0.035,
+        (
+            f"Initial spot = ${S0:.0f} | "
+            f"Volatility = {VOLATILITY:.0%} | "
+            f"Horizon = {T:g} year | "
+            "Common random numbers"
+        ),
+        fontsize=8,
+        color=MUTED,
+    )
+
+    fig.subplots_adjust(
+        left=0.12,
+        right=0.95,
+        top=0.82,
+        bottom=0.13,
+        hspace=0.32,
+    )
+
+    save_figure(
+        fig,
+        "02_terminal_price_distribution.png",
+    )
+
+# --------------------------------------------------
+# 8. Main execution
 # --------------------------------------------------
 
 def main():
@@ -546,6 +1139,18 @@ def main():
     print("OPTION PRICING RESEARCH VISUALIZATIONS")
     print("=" * 60)
 
+    # GBM simulation figures
+    print("\nPreparing GBM visualization data...")
+
+    gbm_data = prepare_gbm_visualization_data()
+
+    plot_gbm_price_paths(gbm_data)
+    plot_terminal_price_distribution(gbm_data)
+
+    # Release shared visualization data
+    del gbm_data
+
+    # Black-Scholes analytical figures
     plot_option_price_surface()
     plot_option_greeks_profiles()
 
