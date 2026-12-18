@@ -1,0 +1,9 @@
+category,validation_check,option_type,metric,observed_value,benchmark_value,tolerance,validation_status,random_seed,n_paths,confidence_level
+STATISTICAL,Option Pricing,call,pricing_z_score,0.01922393546940343,0.0,1.959963984540054,PASS,42,50000,0.95
+STATISTICAL,Exercise Probability,call,exercise_probability_z_score,0.41820471421081856,0.0,1.959963984540054,PASS,42,50000,0.95
+STATISTICAL,Option Pricing,put,pricing_z_score,-0.6617246133992585,0.0,1.959963984540054,PASS,42,50000,0.95
+STATISTICAL,Exercise Probability,put,exercise_probability_z_score,-0.41820471421081856,0.0,1.959963984540054,PASS,42,50000,0.95
+NUMERICAL,Path-level Payoff Identity,call-put,max_pathwise_residual,0.0,0.0,1e-10,PASS,42,50000,0.95
+NUMERICAL,Shared-path Pricing,call-put,max_shared_path_residual,1.7763568394002505e-15,0.0,1e-10,PASS,42,50000,0.95
+NUMERICAL,Standard Error Reconciliation,call-put,se_reconciliation_residual,-1.3877787807814457e-17,0.0,1e-10,PASS,42,50000,0.95
+STATISTICAL,Put-call Parity,call-put,parity_z_score,0.30801705141666325,0.0,1.959963984540054,PASS,42,50000,0.95

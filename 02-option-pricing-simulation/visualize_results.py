@@ -7,6 +7,7 @@ Monte Carlo valuation, model validation, and hedging risk.
 """
 
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.ticker import PercentFormatter
@@ -28,6 +29,7 @@ from config import (
     N_STEPS,
     RANDOM_SEED,
     TRADING_DAYS,
+    RESULTS_DIR,
 )
 
 from black_scholes import (
@@ -1130,7 +1132,459 @@ def plot_terminal_price_distribution(visualization_data):
     )
 
 # --------------------------------------------------
-# 8. Main execution
+# 8. European option pricing and statistical validation
+# --------------------------------------------------
+
+def plot_european_option_pricing():
+    """
+    Visualize European Monte Carlo pricing accuracy,
+    standardized estimation errors, and the impact
+    of payoff dependence on statistical uncertainty.
+    """
+
+    # --------------------------------------------------
+    # 1) Load exported research results
+    # --------------------------------------------------
+
+    pricing = pd.read_csv(
+        RESULTS_DIR / "european_option_pricing.csv"
+    ).set_index("option_type")
+
+    validation = pd.read_csv(
+        RESULTS_DIR / "european_pricing_validation.csv"
+    )
+
+    parity = pd.read_csv(
+        RESULTS_DIR / "european_put_call_parity.csv"
+    ).iloc[0]
+
+    call = pricing.loc["call"]
+    put = pricing.loc["put"]
+
+    confidence = call["confidence_level"]
+
+    # --------------------------------------------------
+    # 2) Create figure layout
+    # --------------------------------------------------
+
+    fig = plt.figure(figsize=(9, 9.5))
+
+    gs = fig.add_gridspec(
+        nrows=3,
+        ncols=2,
+        height_ratios=[1.0, 1.35, 1.25],
+        hspace=0.90,
+        wspace=0.28,
+    )
+
+    ax_call = fig.add_subplot(gs[0, 0])
+    ax_put = fig.add_subplot(gs[0, 1])
+    ax_z = fig.add_subplot(gs[1, :])
+    ax_se = fig.add_subplot(gs[2, :])
+
+    fig.subplots_adjust(
+        left=0.26,
+        right=0.94,
+        top=0.865,
+        bottom=0.12,
+    )
+
+    # --------------------------------------------------
+    # 3) Figure title and subtitle
+    # --------------------------------------------------
+
+    fig.text(
+        0.06, 0.955,
+        "European Option Pricing",
+        fontsize=23,
+        fontweight="bold",
+        color=TEXT,
+    )
+
+    # --------------------------------------------------
+    # 4) Panel A: Pricing estimates and confidence intervals
+    # --------------------------------------------------
+
+    for ax, result, label, color in [
+        (ax_call, call, "European Call", BLUE),
+        (ax_put, put, "European Put", GOLD),
+    ]:
+
+        mc_price = result["option_price"]
+        bs_price = result["black_scholes_price"]
+
+        ci_lower = result["ci_lower"]
+        ci_upper = result["ci_upper"]
+
+        ci_width = ci_upper - ci_lower
+
+        error_lower = mc_price - ci_lower
+        error_upper = ci_upper - mc_price
+
+        style_axis(ax)
+
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", visible=False)
+
+        # Analytical benchmark
+
+        ax.axvline(
+            bs_price,
+            color=TEXT,
+            linestyle="--",
+            linewidth=1.3,
+            alpha=0.85,
+            zorder=2,
+        )
+
+        # Monte Carlo estimate and confidence interval
+
+        ax.errorbar(
+            mc_price,
+            0.5,
+            xerr=[[error_lower], [error_upper]],
+            fmt="o",
+            color=color,
+            ecolor=color,
+            markersize=7,
+            elinewidth=2.5,
+            capsize=5,
+            capthick=1.5,
+            zorder=4,
+        )
+
+        ax.set_xlim(
+            min(ci_lower, bs_price) - ci_width * 0.22,
+            max(ci_upper, bs_price) + ci_width * 0.22,
+        )
+
+        ax.set_ylim(0, 1)
+
+        ax.set_yticks([])
+
+        ax.spines["left"].set_visible(False)
+
+        ax.set_title(
+            label,
+            loc="left",
+            fontsize=10,
+            color=color,
+            pad=10,
+            fontweight="bold",
+        )
+
+        ax.set_xlabel(
+            "Option price ($)",
+            fontsize=9,
+        )
+
+        # Pricing annotations
+
+        ax.text(
+            0.04, 0.91,
+            f"MC: ${mc_price:.4f}",
+            transform=ax.transAxes,
+            fontsize=9,
+            color=color,
+            va="top",
+        )
+
+        ax.text(
+            0.04, 0.78,
+            f"BS: ${bs_price:.4f}",
+            transform=ax.transAxes,
+            fontsize=9,
+            color=TEXT,
+            va="top",
+        )
+
+    from matplotlib.lines import Line2D
+
+    legend_handles = [
+        Line2D(
+            [0], [0],
+            color=MUTED,
+            marker="o",
+            linewidth=2,
+            markersize=5,
+            label=f"MC estimate & {confidence:.0%} CI",
+        ),
+        Line2D(
+            [0], [0],
+            color=TEXT,
+            linestyle="--",
+            linewidth=1.3,
+            label="Black-Scholes benchmark",
+        ),
+    ]
+
+    fig.legend(
+        handles=legend_handles,
+        loc="upper center",
+        bbox_to_anchor=(
+            0.60,
+            ax_call.get_position().y0 - 0.045,
+        ),
+        ncol=2,
+        fontsize=9,
+        labelcolor=MUTED,
+        frameon=False,
+    )
+
+    # --------------------------------------------------
+    # 5) Panel B: Standardized estimation errors
+    # --------------------------------------------------
+
+    statistical = validation.loc[
+        validation["category"] == "STATISTICAL"
+    ]
+
+    check_specs = [
+        ("Option Pricing", "call", "Call pricing", BLUE),
+        ("Option Pricing", "put", "Put pricing", GOLD),
+        (
+            "Exercise Probability",
+            "call",
+            "Call ITM probability",
+            BLUE,
+        ),
+        (
+            "Exercise Probability",
+            "put",
+            "Put ITM probability",
+            GOLD,
+        ),
+        (
+            "Put-call Parity",
+            "call-put",
+            "Put-call parity",
+            TEAL,
+        ),
+    ]
+
+    labels = []
+    z_scores = []
+    colors = []
+    tolerances = []
+
+    for check, option, label, color in check_specs:
+
+        row = statistical.loc[
+            (statistical["validation_check"] == check)
+            & (statistical["option_type"] == option)
+        ].iloc[0]
+
+        labels.append(label)
+        z_scores.append(row["observed_value"])
+        colors.append(color)
+        tolerances.append(row["tolerance"])
+
+    z_scores = np.asarray(z_scores, dtype=float)
+
+    if not np.all(np.isfinite(z_scores)):
+        raise ValueError(
+            "Non-finite statistical validation scores."
+        )
+
+    np.testing.assert_allclose(
+        tolerances,
+        tolerances[0],
+    )
+
+    z_critical = float(tolerances[0])
+
+    y_positions = np.arange(len(labels))
+
+    style_axis(ax_z)
+
+    ax_z.set_axisbelow(True)
+    ax_z.grid(axis="y", visible=False)
+
+    # Statistical acceptance region
+
+    ax_z.axvspan(
+        -z_critical,
+        z_critical,
+        color=TEAL,
+        alpha=0.09,
+        zorder=0,
+    )
+
+    for boundary in [-z_critical, z_critical]:
+
+        ax_z.axvline(
+            boundary,
+            color=TEAL,
+            linestyle="--",
+            linewidth=1.1,
+            alpha=0.85,
+        )
+
+    ax_z.axvline(
+        0,
+        color=MUTED,
+        linewidth=1,
+        alpha=0.65,
+    )
+
+    # Standardized errors
+
+    for y, z, color in zip(
+        y_positions,
+        z_scores,
+        colors,
+    ):
+
+        ax_z.hlines(
+            y,
+            min(0, z),
+            max(0, z),
+            color=color,
+            linewidth=2,
+            alpha=0.65,
+        )
+
+        ax_z.scatter(
+            z,
+            y,
+            s=45,
+            color=color,
+            zorder=4,
+        )
+
+        ax_z.annotate(
+            f"{z:+.3f}",
+            xy=(z, y),
+            xytext=(-9 if z < 0 else 9, 0),
+            textcoords="offset points",
+            ha="right" if z < 0 else "left",
+            va="center",
+            fontsize=9,
+            color=TEXT,
+        )
+
+    ax_z.set_yticks(y_positions)
+    ax_z.set_yticklabels(labels)
+    ax_z.invert_yaxis()
+
+    z_limit = max(
+        2.6,
+        z_critical * 1.25,
+        np.max(np.abs(z_scores)) + 0.5,
+    )
+
+    ax_z.set_xlim(-z_limit, z_limit)
+
+    ax_z.set_xlabel("Z-score")
+
+    # --------------------------------------------------
+    # 6) Panel C: Payoff dependence and standard errors
+    # --------------------------------------------------
+
+    se_labels = [
+        "Paired estimation",
+        "Independence assumption",
+        "Covariance-adjusted",
+    ]
+
+    se_values = [
+        parity["paired_standard_error"],
+        parity["independence_standard_error"],
+        parity["covariance_adjusted_standard_error"],
+    ]
+
+    se_colors = [
+        BLUE,
+        TERRACOTTA,
+        TEAL,
+    ]
+
+    style_axis(ax_se)
+
+    ax_se.set_axisbelow(True)
+    ax_se.grid(axis="y", visible=False)
+
+    bars = ax_se.barh(
+        se_labels,
+        se_values,
+        color=se_colors,
+        height=0.48,
+        alpha=0.95,
+        zorder=3,
+    )
+
+    ax_se.invert_yaxis()
+
+    max_se = max(se_values)
+
+    ax_se.set_xlim(
+        0,
+        max_se * 1.32,
+    )
+
+    for bar, value in zip(bars, se_values):
+
+        ax_se.text(
+            value + max_se * 0.025,
+            bar.get_y() + bar.get_height() / 2,
+            f"${value:.6f}",
+            va="center",
+            fontsize=9,
+            color=TEXT,
+        )
+
+    ax_se.set_xlabel(
+        "Standard error ($)"
+    )
+
+    # Align panel titles
+
+    panel_titles = [
+        (ax_call, "A. Pricing Accuracy", 0.045),
+        (ax_z, "B. Standardized Estimation Errors", 0.020),
+        (ax_se, "C. Payoff Dependence", 0.020),
+    ]
+
+    for ax, title, offset in panel_titles:
+
+        fig.text(
+            0.06,
+            ax.get_position().y1 + offset,
+            title,
+            fontsize=12,
+            fontweight="bold",
+            color=TEXT,
+            ha="left",
+            va="bottom",
+        )
+
+    # --------------------------------------------------
+    # 7) Figure footer
+    # --------------------------------------------------
+
+    fig.text(
+        0.06, 0.035,
+        f"{int(call['n_paths']):,} paths | "
+        f"S0 = ${call['spot_price']:.0f} | "
+        f"K = ${call['strike_price']:.0f} | "
+        f"T = {call['maturity_years']:g}Y | "
+        f"r = {call['risk_free_rate']:.0%} | "
+        f"Volatility = {call['volatility']:.0%}",
+        fontsize=9,
+        color=MUTED,
+    )
+
+    # --------------------------------------------------
+    # 8) Save figure
+    # --------------------------------------------------
+
+    save_figure(
+        fig,
+        "03_european_option_pricing.png",
+    )
+
+# --------------------------------------------------
+# 9. Main execution
 # --------------------------------------------------
 
 def main():
@@ -1146,6 +1600,7 @@ def main():
 
     plot_gbm_price_paths(gbm_data)
     plot_terminal_price_distribution(gbm_data)
+    plot_european_option_pricing()
 
     # Release shared visualization data
     del gbm_data
