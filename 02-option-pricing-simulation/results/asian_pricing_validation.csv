@@ -1,0 +1,20 @@
+category,validation_check,averaging_method,option_type,observed_value,tolerance,validation_status,n_paths,n_observations,confidence_level,random_seed
+NUMERICAL,AM-GM Inequality,all,all,0.0,1e-10,PASS,50000,252,0.95,42
+NUMERICAL,Pathwise Call Payoff Ordering,all,call,0.0,1e-10,PASS,50000,252,0.95,42
+NUMERICAL,Pathwise Put Payoff Ordering,all,put,0.0,1e-10,PASS,50000,252,0.95,42
+NUMERICAL,Call Price Ordering,all,call,0.0,1e-10,PASS,50000,252,0.95,42
+NUMERICAL,Put Price Ordering,all,put,0.0,1e-10,PASS,50000,252,0.95,42
+STATISTICAL,Geometric Analytical Pricing,geometric,call,-0.23383556837243377,1.959963984540054,PASS,50000,252,0.95,42
+STATISTICAL,Geometric Analytical Pricing,geometric,put,0.03682606658950501,1.959963984540054,PASS,50000,252,0.95,42
+NUMERICAL,Pathwise Put-call Identity,arithmetic,call-put,0.0,1e-10,PASS,50000,252,0.95,42
+NUMERICAL,Shared-path Parity Reconciliation,arithmetic,call-put,2.220446049250313e-16,1e-10,PASS,50000,252,0.95,42
+STATISTICAL,Asian Put-call Parity,arithmetic,call-put,-0.1557918348834996,1.959963984540054,PASS,50000,252,0.95,42
+NUMERICAL,Pathwise Put-call Identity,geometric,call-put,0.0,1e-10,PASS,50000,252,0.95,42
+NUMERICAL,Shared-path Parity Reconciliation,geometric,call-put,-2.220446049250313e-16,1e-10,PASS,50000,252,0.95,42
+STATISTICAL,Asian Put-call Parity,geometric,call-put,-0.17483661528930194,1.959963984540054,PASS,50000,252,0.95,42
+NUMERICAL,Single-observation MC Limit,arithmetic,call,0.0,1e-10,PASS,50000,252,0.95,42
+NUMERICAL,Single-observation MC Limit,arithmetic,put,0.0,1e-10,PASS,50000,252,0.95,42
+NUMERICAL,Single-observation MC Limit,geometric,call,0.0,1e-10,PASS,50000,252,0.95,42
+NUMERICAL,Single-observation MC Limit,geometric,put,0.0,1e-10,PASS,50000,252,0.95,42
+NUMERICAL,Single-observation Analytical Limit,geometric,call,-2.842170943040401e-14,1e-10,PASS,50000,252,0.95,42
+NUMERICAL,Single-observation Analytical Limit,geometric,put,1.687538997430238e-14,1e-10,PASS,50000,252,0.95,42

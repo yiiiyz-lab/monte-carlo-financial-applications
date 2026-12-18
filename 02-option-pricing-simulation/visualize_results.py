@@ -11,7 +11,10 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.ticker import PercentFormatter
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 from scipy.stats import lognorm
+from scipy.stats import gaussian_kde
 
 from config import (
     S0,
@@ -40,6 +43,10 @@ from black_scholes import (
 )
 
 from gbm_simulation import simulate_gbm_paths
+
+from asian_option_pricing import (
+    calculate_average_prices,
+)
 
 # --------------------------------------------------
 # 1. Visualization style
@@ -1583,6 +1590,466 @@ def plot_european_option_pricing():
         "03_european_option_pricing.png",
     )
 
+
+# ==================================================
+# 8. Asian Option Pricing
+# ==================================================
+
+def plot_asian_option_pricing():
+
+    """
+    Compare European, arithmetic Asian, and geometric
+    Asian options through reference price distributions,
+    option valuation, and discounted payoff uncertainty.
+    """
+
+    # --------------------------------------------------
+    # 1) Load research results
+    # --------------------------------------------------
+
+    comparison = pd.read_csv(
+        RESULTS_DIR / "asian_averaging_comparison.csv"
+    )
+
+    comparison_index = comparison.set_index(
+        ["product_type", "option_type"]
+    )
+
+    products = [
+        ("european", "European", BLUE),
+        ("arithmetic", "Arithmetic Asian", GOLD),
+        ("geometric", "Geometric Asian", TEAL),
+    ]
+
+    # --------------------------------------------------
+    # 2) Reproduce shared simulation paths
+    # --------------------------------------------------
+
+    _, paths = simulate_gbm_paths(
+        S0=S0,
+        T=T,
+        drift=RISK_FREE_RATE - DIVIDEND_YIELD,
+        sigma=VOLATILITY,
+        n_paths=N_PATHS,
+        n_steps=N_STEPS,
+        seed=RANDOM_SEED,
+    )
+
+    reference_prices = {
+        "european": paths[:, -1].copy(),
+        "arithmetic": calculate_average_prices(
+            paths,
+            averaging_method="arithmetic",
+        ),
+        "geometric": calculate_average_prices(
+            paths,
+            averaging_method="geometric",
+        ),
+    }
+
+    del paths
+
+    # Reconcile regenerated distribution statistics
+    # with the exported research results.
+
+    for method, _, _ in products:
+
+        np.testing.assert_allclose(
+            np.mean(reference_prices[method]),
+            comparison_index.loc[
+                (method, "call"),
+                "mean_reference_price",
+            ],
+            rtol=0,
+            atol=1e-10,
+        )
+
+        np.testing.assert_allclose(
+            np.std(
+                reference_prices[method],
+                ddof=1,
+            ),
+            comparison_index.loc[
+                (method, "call"),
+                "reference_price_std",
+            ],
+            rtol=0,
+            atol=1e-10,
+        )
+
+    # --------------------------------------------------
+    # 3) Figure layout
+    # --------------------------------------------------
+
+    fig = plt.figure(
+        figsize=(9, 10),
+        facecolor=BG,
+    )
+
+    gs = fig.add_gridspec(
+        nrows=3,
+        ncols=1,
+        height_ratios=[1.20, 1.0, 1.0],
+        left=0.13,
+        right=0.94,
+        top=0.865,
+        bottom=0.105,
+        hspace=0.70,
+    )
+
+    ax_a = fig.add_subplot(gs[0])
+    ax_b = fig.add_subplot(gs[1])
+    ax_c = fig.add_subplot(gs[2])
+
+    fig.text(
+        0.06,
+        0.965,
+        "Asian Option Pricing",
+        fontsize=24,
+        fontweight="bold",
+        color=TEXT,
+        ha="left",
+        va="top",
+    )
+
+    # Align all panel titles with the main title.
+
+    for ax, panel_title in [
+        (
+            ax_a,
+            "A. Reference Price Distributions",
+        ),
+        (
+            ax_b,
+            "B. Option Price Comparison",
+        ),
+        (
+            ax_c,
+            "C. Discounted Payoff Uncertainty",
+        ),
+    ]:
+
+        position = ax.get_position()
+
+        fig.text(
+            0.06,
+            position.y1 + 0.025,
+            panel_title,
+            fontsize=13,
+            fontweight="bold",
+            color=TEXT,
+            ha="left",
+            va="bottom",
+        )
+
+    # --------------------------------------------------
+    # 4) Panel A: Empirical reference price densities
+    # --------------------------------------------------
+
+    all_prices = np.concatenate(
+        list(reference_prices.values())
+    )
+
+    lower = np.percentile(all_prices, 0.1)
+    upper = np.percentile(all_prices, 99.9)
+
+    price_grid = np.linspace(
+        lower,
+        upper,
+        500,
+    )
+
+    for method, label, color in products:
+
+        values = reference_prices[method]
+
+        density = gaussian_kde(
+            values,
+            bw_method="scott",
+        )
+
+        density_values = density(price_grid)
+
+        ax_a.plot(
+            price_grid,
+            density_values,
+            color=color,
+            linewidth=2.0,
+            label=label,
+        )
+
+        ax_a.fill_between(
+            price_grid,
+            density_values,
+            color=color,
+            alpha=0.07,
+        )
+
+    ax_a.axvline(
+        K,
+        color=MUTED,
+        linestyle=":",
+        linewidth=1.2,
+        alpha=0.8,
+    )
+
+    ax_a.set_xlim(lower, upper)
+    ax_a.set_ylim(bottom=0)
+
+    ax_a.set_xlabel(
+        "Reference price ($)",
+        labelpad=8,
+    )
+
+    ax_a.set_ylabel(
+        "Probability density",
+        labelpad=8,
+    )
+
+    style_axis(ax_a)
+
+    # --------------------------------------------------
+    # 5) Shared grouped-bar plotting helper
+    # --------------------------------------------------
+
+    def plot_grouped_bars(
+        ax,
+        metric,
+        ylabel,
+        include_ci=False,
+    ):
+
+        x = np.arange(2)
+
+        bar_width = 0.22
+
+        max_value = 0.0
+
+        for i, (method, label, color) in enumerate(
+            products
+        ):
+
+            values = np.array([
+                comparison_index.loc[
+                    (method, option_type),
+                    metric,
+                ]
+                for option_type in ("call", "put")
+            ])
+
+            positions = (
+                x + (i - 1) * bar_width
+            )
+
+            error_bars = None
+
+            if include_ci:
+
+                error_bars = np.array([
+                    comparison_index.loc[
+                        (method, option_type),
+                        "ci_half_width",
+                    ]
+                    for option_type in ("call", "put")
+                ])
+
+            bars = ax.bar(
+                positions,
+                values,
+                width=bar_width * 0.88,
+                color=color,
+                alpha=0.95,
+                edgecolor="none",
+                yerr=error_bars,
+                error_kw={
+                    "ecolor": TEXT,
+                    "elinewidth": 0.9,
+                    "capsize": 2.5,
+                    "capthick": 0.9,
+                },
+                zorder=3,
+            )
+
+            label_heights = (
+                values + error_bars
+                if include_ci
+                else values
+            )
+
+            max_value = max(
+                max_value,
+                np.max(label_heights),
+            )
+
+            for bar, value, label_height in zip(
+                bars,
+                values,
+                label_heights,
+            ):
+
+                ax.annotate(
+                    f"${value:.2f}",
+                    xy=(
+                        bar.get_x()
+                        + bar.get_width() / 2,
+                        label_height,
+                    ),
+                    xytext=(0, 5),
+                    textcoords="offset points",
+                    ha="center",
+                    va="bottom",
+                    fontsize=9,
+                    color=TEXT,
+                )
+
+        ax.set_xticks(x)
+
+        ax.set_xticklabels([
+            "Call",
+            "Put",
+        ])
+
+        ax.set_xlim(-0.55, 1.55)
+
+        ax.set_ylim(
+            0,
+            max_value * 1.23,
+        )
+
+        ax.set_ylabel(
+            ylabel,
+            labelpad=8,
+        )
+
+        style_axis(ax)
+
+        ax.grid(
+            False,
+            axis="x",
+        )
+
+        ax.set_axisbelow(True)
+
+    # --------------------------------------------------
+    # 6) Panel B: Option valuation
+    # --------------------------------------------------
+
+    plot_grouped_bars(
+        ax=ax_b,
+        metric="option_price",
+        ylabel="Option price ($)",
+        include_ci=True,
+    )
+
+    # --------------------------------------------------
+    # 7) Panel C: Discounted payoff uncertainty
+    # --------------------------------------------------
+
+    plot_grouped_bars(
+        ax=ax_c,
+        metric="discounted_payoff_std",
+        ylabel="Standard deviation ($)",
+        include_ci=False,
+    )
+
+    # --------------------------------------------------
+    # 8) Independent panel legends
+    # --------------------------------------------------
+
+    # Panel A: Line legend
+
+    line_handles = [
+        Line2D(
+            [0],
+            [0],
+            color=color,
+            linewidth=2.5,
+            label=label,
+        )
+        for _, label, color in products
+    ]
+
+    ax_a.legend(
+        handles=line_handles,
+        loc="upper right",
+        fontsize=8,
+        frameon=False,
+        handlelength=2.0,
+        labelcolor=MUTED,
+        borderaxespad=1.0,
+        labelspacing=0.6,
+    )
+
+    # Panels B and C: Bar legends
+
+    bar_handles = [
+        Patch(
+            facecolor=color,
+            edgecolor="none",
+            alpha=0.95,
+            label=label,
+        )
+        for _, label, color in products
+    ]
+
+    for ax in (ax_b, ax_c):
+
+        ax.legend(
+            handles=bar_handles,
+            loc="upper right",
+            ncol=3,
+            fontsize=8,
+            frameon=False,
+            handlelength=1.0,
+            handletextpad=0.5,
+            columnspacing=1.2,
+            labelcolor=MUTED,
+            borderaxespad=0.8,
+        )
+
+        # Reserve space above the bars for the legend.
+
+        ymin, ymax = ax.get_ylim()
+
+        ax.set_ylim(
+            ymin,
+            ymax * 1.12,
+        )
+
+    # --------------------------------------------------
+    # 9) Minimal research footer
+    # --------------------------------------------------
+
+    fig.text(
+        0.06,
+        0.050,
+        (
+            f"{N_PATHS:,} paths | "
+            f"S0 = ${S0:.0f} | "
+            f"K = ${K:.0f} | "
+            f"T = {T:g}Y | "
+            f"r = {RISK_FREE_RATE:.0%} | "
+            f"Volatility = {VOLATILITY:.0%}"
+        ),
+        fontsize=9,
+        color=MUTED,
+        ha="left",
+    )
+
+    fig.text(
+        0.06,
+        0.028,
+        "Pricing error bars: 95% Monte Carlo confidence intervals.",
+        fontsize=8,
+        color=MUTED,
+        ha="left",
+    )
+
+    save_figure(
+        fig,
+        "05_asian_option_pricing.png",
+    )
+
 # --------------------------------------------------
 # 9. Main execution
 # --------------------------------------------------
@@ -1601,6 +2068,7 @@ def main():
     plot_gbm_price_paths(gbm_data)
     plot_terminal_price_distribution(gbm_data)
     plot_european_option_pricing()
+    plot_asian_option_pricing()
 
     # Release shared visualization data
     del gbm_data
