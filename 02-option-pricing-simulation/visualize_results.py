@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
-from matplotlib.ticker import PercentFormatter
+from matplotlib.ticker import FuncFormatter, PercentFormatter
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 from scipy.stats import lognorm
@@ -2472,8 +2472,878 @@ def plot_pricing_consistency():
         "06_pricing_consistency.png",
     )
 
+
+# ============================================================
+# 10. Monte Carlo Convergence Analysis
+# ============================================================
+
+def plot_monte_carlo_convergence():
+    """
+    Figure 08: Monte Carlo convergence analysis.
+
+    Panel A:
+        European call pricing estimates and confidence intervals.
+
+    Panel B:
+        Normalized mean standard error convergence.
+
+    Panel C:
+        Normalized empirical RMSE across random seeds.
+    """
+
+    # --------------------------------------------------------
+    # 1) Load research results
+    # --------------------------------------------------------
+
+    results = pd.read_csv(
+        RESULTS_DIR / "convergence_results.csv"
+    )
+
+    summary = pd.read_csv(
+        RESULTS_DIR / "convergence_summary.csv"
+    )
+
+    rates = pd.read_csv(
+        RESULTS_DIR / "convergence_rate_estimates.csv"
+    )
+
+    assert len(results) == 150
+    assert len(summary) == 30
+    assert len(rates) == 15
+
+    sample_sizes = np.sort(
+        summary["n_paths"].unique()
+    )
+
+    path_labels = [
+        f"{int(n / 1000)}K"
+        for n in sample_sizes
+    ]
+
+    products = [
+        (
+            "european_call",
+            "European Call",
+            BLUE,
+            "o",
+        ),
+        (
+            "european_put",
+            "European Put",
+            GOLD,
+            "s",
+        ),
+        (
+            "geometric_call",
+            "Geometric Asian Call",
+            TEAL,
+            "^",
+        ),
+        (
+            "geometric_put",
+            "Geometric Asian Put",
+            TERRACOTTA,
+            "D",
+        ),
+    ]
+
+    # --------------------------------------------------------
+    # 2) Figure layout
+    # --------------------------------------------------------
+
+    fig, axes = plt.subplots(
+        3,
+        1,
+        figsize=(9, 10),
+    )
+
+    ax_a, ax_b, ax_c = axes
+
+    fig.subplots_adjust(
+        left=0.13,
+        right=0.95,
+        top=0.89,
+        bottom=0.09,
+        hspace=0.72,
+    )
+
+    fig.text(
+        0.06,
+        0.965,
+        "Monte Carlo Convergence Analysis",
+        fontsize=17,
+        fontweight="bold",
+        color=TEXT,
+    )
+
+    for ax in axes:
+
+        style_axis(ax)
+
+        ax.set_xscale("log")
+
+        ax.set_xticks(sample_sizes)
+        ax.set_xticklabels(path_labels)
+
+        ax.set_xlim(
+            sample_sizes[0] * 0.8,
+            sample_sizes[-1] * 1.25,
+        )
+
+        ax.minorticks_off()
+
+        ax.set_xlabel(
+            "Number of Simulation Paths",
+            labelpad=8,
+        )
+
+    # --------------------------------------------------------
+    # 3) Panel A: European call pricing convergence
+    # --------------------------------------------------------
+
+    selected_seed = 42
+
+    call_results = (
+        results.loc[
+            (results["contract_id"] == "european_call")
+            & (results["random_seed"] == selected_seed)
+        ]
+        .sort_values("n_paths")
+    )
+
+    assert len(call_results) == len(sample_sizes)
+
+    analytical_price = float(
+        call_results["analytical_price"].iloc[0]
+    )
+
+    x = call_results["n_paths"].to_numpy()
+
+    prices = call_results["option_price"].to_numpy()
+
+    lower_errors = (
+        prices
+        - call_results["ci_lower"].to_numpy()
+    )
+
+    upper_errors = (
+        call_results["ci_upper"].to_numpy()
+        - prices
+    )
+
+    ax_a.axhline(
+        analytical_price,
+        color=GOLD,
+        linestyle="--",
+        linewidth=1.8,
+        label=f"Black-Scholes: ${analytical_price:.4f}",
+        zorder=2,
+    )
+
+    ax_a.errorbar(
+        x,
+        prices,
+        yerr=np.vstack([
+            lower_errors,
+            upper_errors,
+        ]),
+        fmt="o-",
+        color=BLUE,
+        ecolor=BLUE,
+        linewidth=1.6,
+        elinewidth=1.4,
+        markersize=5,
+        capsize=4,
+        capthick=1.3,
+        label="MC Estimate & 95% CI",
+        zorder=3,
+    )
+
+    ax_a.set_ylabel("Option Price ($)")
+
+    ax_a.legend(
+        loc="upper right",
+        fontsize=8,
+        frameon=False,
+        labelcolor=MUTED,
+        handlelength=2,
+    )
+
+    ax_a.margins(y=0.22)
+
+    # --------------------------------------------------------
+    # 4) Panel B: Standard error convergence
+    # --------------------------------------------------------
+
+    theoretical_error = (
+        sample_sizes / sample_sizes[0]
+    ) ** (-0.5)
+
+    ax_b.plot(
+        sample_sizes,
+        theoretical_error,
+        color=TEXT,
+        linestyle="--",
+        linewidth=2.0,
+        alpha=0.85,
+        label="Theoretical Rate: -0.5",
+        zorder=5,
+    )
+
+    for contract_id, label, color, marker in products:
+
+        group = (
+            summary.loc[
+                summary["contract_id"] == contract_id
+            ]
+            .sort_values("n_paths")
+        )
+
+        assert len(group) == len(sample_sizes)
+
+        slope = rates.loc[
+            (rates["contract_id"] == contract_id)
+            & (
+                rates["metric"]
+                == "mean_standard_error"
+            ),
+            "estimated_slope",
+        ].iloc[0]
+
+        ax_b.plot(
+            group["n_paths"],
+            group["normalized_mean_se"],
+            color=color,
+            marker=marker,
+            markersize=4.5,
+            linewidth=1.7,
+            label=f"{label} ({slope:.3f})",
+            alpha=0.9,
+        )
+
+    ax_b.set_yscale("log")
+
+    ax_b.set_ylabel(
+        "Normalized Standard Error"
+    )
+
+    ax_b.set_ylim(0.075, 1.7)
+
+    ax_b.set_yticks([
+        0.1,
+        0.2,
+        0.5,
+        1.0,
+    ])
+
+    ax_b.yaxis.set_major_formatter(
+        FuncFormatter(
+            lambda value, _: f"{value:g}"
+        )
+    )
+
+    ax_b.minorticks_off()
+
+    ax_b.legend(
+        loc="upper right",
+        fontsize=7.5,
+        frameon=False,
+        labelcolor=MUTED,
+        handlelength=2,
+        labelspacing=0.6,
+    )
+
+    # --------------------------------------------------------
+    # 5) Panel C: Empirical RMSE convergence
+    # --------------------------------------------------------
+
+    ax_c.plot(
+        sample_sizes,
+        theoretical_error,
+        color=TEXT,
+        linestyle="--",
+        linewidth=1.8,
+        alpha=0.85,
+        label="Theoretical Rate: -0.5",
+        zorder=2,
+    )
+
+    for contract_id, label, color, marker in products:
+
+        group = (
+            summary.loc[
+                summary["contract_id"] == contract_id
+            ]
+            .sort_values("n_paths")
+        )
+
+        slope = rates.loc[
+            (rates["contract_id"] == contract_id)
+            & (
+                rates["metric"]
+                == "empirical_rmse"
+            ),
+            "estimated_slope",
+        ].iloc[0]
+
+        ax_c.plot(
+            group["n_paths"],
+            group["normalized_rmse"],
+            color=color,
+            marker=marker,
+            markersize=5,
+            linewidth=1.8,
+            label=f"{label} ({slope:.3f})",
+            zorder=3,
+        )
+
+    ax_c.set_yscale("log")
+
+    ax_c.set_ylabel("Normalized Empirical RMSE")
+
+    ax_c.set_yticks([
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0,
+    ])
+
+    ax_c.yaxis.set_major_formatter(
+        FuncFormatter(
+            lambda value, _: f"{value:g}"
+        )
+    )
+
+    ax_c.minorticks_off()
+
+    ax_c.set_ylim(
+        0.035,
+        max(ax_c.get_ylim()[1], 2.5),
+    )
+
+    ax_c.legend(
+        loc="upper right",
+        fontsize=7.5,
+        frameon=False,
+        labelcolor=MUTED,
+        handlelength=2,
+        labelspacing=0.6,
+    )
+
+    # --------------------------------------------------------
+    # 6) Panel titles
+    # --------------------------------------------------------
+
+    panel_titles = [
+        "A. European Call Pricing Convergence (Seed 42)",
+        "B. Normalized Standard Error Convergence",
+        "C. Normalized Empirical RMSE",
+    ]
+
+    for ax, title in zip(axes, panel_titles):
+
+        position = ax.get_position()
+
+        fig.text(
+            0.06,
+            position.y1 + 0.025,
+            title,
+            fontsize=12,
+            fontweight="bold",
+            color=TEXT,
+        )
+
+    # --------------------------------------------------------
+    # 7) Save figure
+    # --------------------------------------------------------
+
+    save_figure(
+        fig,
+        "08_monte_carlo_convergence.png",
+    )
+
+
+# ============================================================
+# 11. Rare-Event Sampling Analysis
+# ============================================================
+
+def plot_rare_event_sampling():
+    """
+    Figure 09: Rare-event sampling analysis.
+
+    Panel A:
+        Deep OTM pricing estimates across random seeds.
+
+    Panel B:
+        Observed and theoretical positive payoff counts.
+
+    Panel C:
+        Relative empirical RMSE and relative mean SE.
+    """
+
+    # --------------------------------------------------------
+    # 1) Load research results
+    # --------------------------------------------------------
+
+    results = pd.read_csv(
+        RESULTS_DIR / "convergence_results.csv"
+    )
+
+    summary = pd.read_csv(
+        RESULTS_DIR / "convergence_summary.csv"
+    )
+
+    rare_results = (
+        results.loc[
+            results["contract_id"]
+            == "deep_otm_geometric_call"
+        ]
+        .sort_values([
+            "random_seed",
+            "n_paths",
+        ])
+    )
+
+    rare_summary = (
+        summary.loc[
+            summary["contract_id"]
+            == "deep_otm_geometric_call"
+        ]
+        .sort_values("n_paths")
+    )
+
+    assert len(rare_results) == 30
+    assert len(rare_summary) == 6
+
+    sample_sizes = rare_summary[
+        "n_paths"
+    ].to_numpy()
+
+    path_labels = [
+        f"{int(n / 1000)}K"
+        for n in sample_sizes
+    ]
+
+    analytical_price = float(
+        rare_summary["analytical_price"].iloc[0]
+    )
+
+    seeds = sorted(
+        rare_results["random_seed"].unique()
+    )
+
+    seed_colors = [
+        BLUE,
+        GOLD,
+        TEAL,
+        TERRACOTTA,
+        MUTED,
+    ]
+
+    seed_markers = [
+        "o",
+        "s",
+        "^",
+        "D",
+        "v",
+    ]
+
+    # --------------------------------------------------------
+    # 2) Figure layout
+    # --------------------------------------------------------
+
+    fig, axes = plt.subplots(
+        3,
+        1,
+        figsize=(9, 10),
+    )
+
+    ax_a, ax_b, ax_c = axes
+
+    fig.subplots_adjust(
+        left=0.13,
+        right=0.95,
+        top=0.89,
+        bottom=0.09,
+        hspace=0.72,
+    )
+
+    fig.text(
+        0.06,
+        0.965,
+        "Rare-Event Sampling Analysis",
+        fontsize=17,
+        fontweight="bold",
+        color=TEXT,
+    )
+
+    for ax in axes:
+
+        style_axis(ax)
+
+        ax.set_xlabel(
+            "Number of Simulation Paths",
+            labelpad=8,
+        )
+
+    # --------------------------------------------------------
+    # 3) Panel A: Pricing estimates across seeds
+    # --------------------------------------------------------
+
+    ax_a.set_xscale("log")
+
+    for seed, color, marker in zip(
+        seeds,
+        seed_colors,
+        seed_markers,
+    ):
+
+        group = (
+            rare_results.loc[
+                rare_results["random_seed"] == seed
+            ]
+            .sort_values("n_paths")
+        )
+
+        ax_a.plot(
+            group["n_paths"],
+            group["option_price"],
+            color=color,
+            marker=marker,
+            markersize=4.5,
+            linewidth=1.5,
+            alpha=0.9,
+            label=f"Seed {seed}",
+            zorder=3,
+        )
+
+    ax_a.axhline(
+        analytical_price,
+        color=TEXT,
+        linestyle="--",
+        linewidth=1.8,
+        label=f"Analytical: ${analytical_price:.6f}",
+        zorder=4,
+    )
+
+    zero_samples = rare_results.loc[
+        rare_results["all_zero_payoffs"]
+    ]
+
+    if not zero_samples.empty:
+
+        ax_a.scatter(
+            zero_samples["n_paths"],
+            zero_samples["option_price"],
+            s=100,
+            facecolors="none",
+            edgecolors=TERRACOTTA,
+            linewidths=1.8,
+            zorder=6,
+        )
+
+        first_zero = zero_samples.iloc[0]
+
+        ax_a.annotate(
+            "All-zero sample",
+            xy=(
+                first_zero["n_paths"],
+                first_zero["option_price"],
+            ),
+            xytext=(18, 42),
+            textcoords="offset points",
+            fontsize=8,
+            color=TEXT,
+            bbox={
+                "facecolor": PANEL,
+                "edgecolor": "none",
+                "alpha": 0.95,
+                "pad": 3,
+            },
+            arrowprops={
+                "arrowstyle": "-",
+                "color": TERRACOTTA,
+                "linewidth": 1.0,
+            },
+            zorder=7,
+        )
+
+    ax_a.set_ylabel("Option Price ($)")
+
+    ax_a.yaxis.set_major_formatter(
+        FuncFormatter(
+            lambda value, _: f"{value:.3f}"
+        )
+    )
+
+    ax_a.set_xticks(sample_sizes)
+    ax_a.set_xticklabels(path_labels)
+
+    ax_a.set_xlim(
+        sample_sizes[0] * 0.8,
+        sample_sizes[-1] * 1.25,
+    )
+
+    ax_a.minorticks_off()
+
+    max_price = max(
+        rare_results["option_price"].max(),
+        analytical_price,
+    )
+
+    ax_a.set_ylim(
+        -max_price * 0.06,
+        max_price * 1.40,
+    )
+
+    ax_a.legend(
+        loc="upper right",
+        ncol=2,
+        fontsize=7.5,
+        frameon=False,
+        labelcolor=MUTED,
+        handlelength=1.8,
+        columnspacing=1.2,
+        labelspacing=0.6,
+    )
+
+    # --------------------------------------------------------
+    # 4) Panel B: Positive payoff counts
+    # --------------------------------------------------------
+
+    x_positions = np.arange(
+        len(sample_sizes)
+    )
+
+    observed_counts = rare_summary[
+        "mean_positive_payoff_count"
+    ].to_numpy()
+
+    expected_counts = rare_summary[
+        "expected_positive_payoff_count"
+    ].to_numpy()
+
+    min_counts = rare_summary[
+        "min_positive_payoff_count"
+    ].to_numpy()
+
+    max_counts = rare_summary[
+        "max_positive_payoff_count"
+    ].to_numpy()
+
+    bars = ax_b.bar(
+        x_positions,
+        observed_counts,
+        width=0.48,
+        color=BLUE,
+        alpha=0.9,
+        label="Observed Mean Count",
+        zorder=3,
+    )
+
+    ax_b.errorbar(
+        x_positions,
+        observed_counts,
+        yerr=np.vstack([
+            observed_counts - min_counts,
+            max_counts - observed_counts,
+        ]),
+        fmt="none",
+        ecolor=MUTED,
+        elinewidth=1.1,
+        capsize=3,
+        label="Across-Seed Min-Max Range",
+        zorder=4,
+    )
+
+    ax_b.plot(
+        x_positions,
+        expected_counts,
+        color=GOLD,
+        linestyle="--",
+        linewidth=1.8,
+        marker="o",
+        markersize=4.5,
+        label="Theoretical Expected Count",
+        zorder=5,
+    )
+
+    ax_b.set_xticks(x_positions)
+    ax_b.set_xticklabels(path_labels)
+
+    ax_b.set_ylabel("Positive Payoff Count")
+
+    upper_limit = max(
+        max_counts.max(),
+        expected_counts.max(),
+    )
+
+    ax_b.set_ylim(
+        0,
+        upper_limit * 1.24,
+    )
+
+    for bar, observed, maximum, expected in zip(
+        bars,
+        observed_counts,
+        max_counts,
+        expected_counts,
+    ):
+
+        label_height = (
+            max(maximum, expected)
+            + upper_limit * 0.025
+        )
+
+        ax_b.text(
+            bar.get_x() + bar.get_width() / 2,
+            label_height,
+            f"{observed:.1f}",
+            ha="center",
+            va="bottom",
+            fontsize=8,
+            color=TEXT,
+        )
+
+    ax_b.legend(
+        loc="upper left",
+        fontsize=8,
+        frameon=False,
+        labelcolor=MUTED,
+        handlelength=2,
+        labelspacing=0.6,
+    )
+
+    # --------------------------------------------------------
+    # 5) Panel C: Relative estimation precision
+    # --------------------------------------------------------
+
+    ax_c.set_xscale("log")
+
+    relative_rmse = rare_summary[
+        "relative_rmse_pct"
+    ].to_numpy()
+
+    relative_mean_se = rare_summary[
+        "relative_mean_se_pct"
+    ].to_numpy()
+
+    ax_c.plot(
+        sample_sizes,
+        relative_rmse,
+        color=BLUE,
+        marker="o",
+        markersize=5,
+        linewidth=2,
+        label="Relative Empirical RMSE",
+        zorder=3,
+    )
+
+    ax_c.plot(
+        sample_sizes,
+        relative_mean_se,
+        color=GOLD,
+        marker="s",
+        markersize=5,
+        linewidth=2,
+        label="Relative Mean Standard Error",
+        zorder=3,
+    )
+
+    ax_c.set_xticks(sample_sizes)
+    ax_c.set_xticklabels(path_labels)
+
+    ax_c.set_xlim(
+        sample_sizes[0] * 0.8,
+        sample_sizes[-1] * 1.8,
+    )
+
+    ax_c.set_ylim(
+        0,
+        max(
+            relative_rmse.max(),
+            relative_mean_se.max(),
+        ) * 1.25,
+    )
+
+    ax_c.set_ylabel("Relative Error / SE")
+
+    ax_c.yaxis.set_major_formatter(
+        PercentFormatter(xmax=100)
+    )
+
+    ax_c.minorticks_off()
+
+    ax_c.annotate(
+        f"{relative_rmse[-1]:.2f}%",
+        xy=(
+            sample_sizes[-1],
+            relative_rmse[-1],
+        ),
+        xytext=(8, -5),
+        textcoords="offset points",
+        fontsize=9,
+        fontweight="normal",
+        color=BLUE,
+    )
+
+    ax_c.annotate(
+        f"{relative_mean_se[-1]:.2f}%",
+        xy=(
+            sample_sizes[-1],
+            relative_mean_se[-1],
+        ),
+        xytext=(8, 10),
+        textcoords="offset points",
+        fontsize=9,
+        fontweight="normal",
+        color=GOLD,
+    )
+
+    ax_c.legend(
+        loc="upper right",
+        fontsize=8,
+        frameon=False,
+        labelcolor=MUTED,
+        handlelength=2,
+        labelspacing=0.6,
+    )
+
+    # --------------------------------------------------------
+    # 6) Panel titles
+    # --------------------------------------------------------
+
+    panel_titles = [
+        "A. Deep OTM Pricing Across Random Seeds",
+        "B. Observed vs. Expected Positive Payoff Counts",
+        "C. Relative Estimation Precision",
+    ]
+
+    for ax, title in zip(axes, panel_titles):
+
+        position = ax.get_position()
+
+        fig.text(
+            0.06,
+            position.y1 + 0.025,
+            title,
+            fontsize=12,
+            fontweight="bold",
+            color=TEXT,
+        )
+
+    # --------------------------------------------------------
+    # 7) Save figure
+    # --------------------------------------------------------
+
+    save_figure(
+        fig,
+        "09_rare_event_sampling.png",
+    )
+
 # --------------------------------------------------
-# 10. Main execution
+# 12. Main execution
 # --------------------------------------------------
 
 def main():
@@ -2494,6 +3364,8 @@ def main():
 
     # Model validation
     plot_pricing_consistency()
+    plot_monte_carlo_convergence()
+    plot_rare_event_sampling()
 
     # Release shared visualization data
     del gbm_data
