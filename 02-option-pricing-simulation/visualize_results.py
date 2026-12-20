@@ -2050,8 +2050,430 @@ def plot_asian_option_pricing():
         "05_asian_option_pricing.png",
     )
 
+# ============================================================
+# 9. Option Pricing Accuracy Across Market Conditions
+# ============================================================
+
+def plot_pricing_consistency():
+    """
+    Visualize standardized Monte Carlo pricing errors
+    across moneyness, volatility and maturity scenarios.
+
+    Analytical benchmarks:
+    - European options: Black-Scholes
+    - Geometric Asian options: analytical pricing formula
+
+    Statistical REVIEW observations are highlighted
+    without changing the original simulation results.
+    """
+
+    import pandas as pd
+    import numpy as np
+    import matplotlib.pyplot as plt
+
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    from scipy.stats import norm
+
+    from config import RESULTS_DIR
+
+    # --------------------------------------------------------
+    # 1) Load research results
+    # --------------------------------------------------------
+
+    results = pd.read_csv(
+        RESULTS_DIR / "pricing_consistency_results.csv"
+    )
+
+    data = results[
+        results["product_type"].isin(
+            ["european", "geometric"]
+        )
+        & results["analytical_price"].notna()
+    ].copy()
+
+    assert len(data) == 64, (
+        "Unexpected number of analytical comparisons."
+    )
+
+    assert np.isfinite(data["z_score"]).all(), (
+        "Non-finite standardized pricing errors."
+    )
+
+    confidence_level = float(
+        data["confidence_level"].iloc[0]
+    )
+
+    z_critical = norm.ppf(
+        (1.0 + confidence_level) / 2.0
+    )
+
+    # --------------------------------------------------------
+    # 2) Product styles
+    # --------------------------------------------------------
+
+    product_styles = [
+        {
+            "product_type": "european",
+            "option_type": "call",
+            "label": "European Call",
+            "color": BLUE,
+            "marker": "o",
+            "offset": -0.24,
+        },
+        {
+            "product_type": "european",
+            "option_type": "put",
+            "label": "European Put",
+            "color": BLUE,
+            "marker": "D",
+            "offset": -0.08,
+        },
+        {
+            "product_type": "geometric",
+            "option_type": "call",
+            "label": "Geometric Asian Call",
+            "color": GOLD,
+            "marker": "o",
+            "offset": 0.08,
+        },
+        {
+            "product_type": "geometric",
+            "option_type": "put",
+            "label": "Geometric Asian Put",
+            "color": GOLD,
+            "marker": "D",
+            "offset": 0.24,
+        },
+    ]
+
+    panel_definitions = [
+        (
+            "moneyness",
+            "A. Moneyness Sensitivity",
+            "Spot Price ($)",
+        ),
+        (
+            "volatility",
+            "B. Volatility Sensitivity",
+            "Annualized Volatility",
+        ),
+        (
+            "maturity",
+            "C. Maturity Sensitivity",
+            "Time to Maturity",
+        ),
+    ]
+
+    # --------------------------------------------------------
+    # 3) Figure layout
+    # --------------------------------------------------------
+
+    fig, axes = plt.subplots(
+        3,
+        1,
+        figsize=(9, 10),
+        sharey=True,
+    )
+
+    fig.subplots_adjust(
+        left=0.12,
+        right=0.95,
+        top=0.87,
+        bottom=0.14,
+        hspace=0.65,
+    )
+
+    fig.text(
+        0.06,
+        0.965,
+        "Option Pricing Accuracy Across Market Conditions",
+        fontsize=17,
+        fontweight="bold",
+        color=TEXT,
+        ha="left",
+        va="top",
+    )
+
+    max_abs_z = float(
+        data["z_score"].abs().max()
+    )
+
+    y_limit = max(
+        3.0,
+        np.ceil((max_abs_z + 0.35) * 2) / 2,
+    )
+
+    # --------------------------------------------------------
+    # 4) Draw scenario panels
+    # --------------------------------------------------------
+
+    for ax, panel in zip(
+        axes,
+        panel_definitions,
+    ):
+
+        dimension, panel_title, x_label = panel
+
+        subset = data[
+            data["scenario_dimension"] == dimension
+        ].copy()
+
+        scenario_values = np.sort(
+            subset["scenario_value"].unique()
+        )
+
+        x_positions = np.arange(
+            len(scenario_values)
+        )
+
+        position_lookup = {
+            value: index
+            for index, value in enumerate(
+                scenario_values
+            )
+        }
+
+        # Nominal confidence region
+
+        ax.axhspan(
+            -z_critical,
+            z_critical,
+            color=BLUE,
+            alpha=0.10,
+            zorder=0,
+        )
+
+        ax.axhline(
+            0.0,
+            color=MUTED,
+            linewidth=1.0,
+            alpha=0.65,
+            zorder=1,
+        )
+
+        for threshold in (
+            -z_critical,
+            z_critical,
+        ):
+
+            ax.axhline(
+                threshold,
+                color=TERRACOTTA,
+                linestyle="--",
+                linewidth=1.2,
+                alpha=0.9,
+                zorder=2,
+            )
+
+        # Product-level pricing errors
+
+        for style in product_styles:
+
+            product_data = subset[
+                (
+                    subset["product_type"]
+                    == style["product_type"]
+                )
+                & (
+                    subset["option_type"]
+                    == style["option_type"]
+                )
+            ].sort_values("scenario_value")
+
+            x = np.array([
+                position_lookup[value]
+                for value in product_data[
+                    "scenario_value"
+                ]
+            ]) + style["offset"]
+
+            z = product_data[
+                "z_score"
+            ].to_numpy()
+
+            ax.scatter(
+                x,
+                z,
+                color=style["color"],
+                marker=style["marker"],
+                s=48,
+                edgecolors=BG,
+                linewidths=0.65,
+                alpha=0.98,
+                zorder=4,
+            )
+
+            # Highlight statistical REVIEW points
+
+            review_mask = (
+                product_data["validation_status"]
+                .eq("REVIEW")
+                .to_numpy()
+            )
+
+            if review_mask.any():
+
+                ax.scatter(
+                    x[review_mask],
+                    z[review_mask],
+                    marker="o",
+                    s=115,
+                    facecolors="none",
+                    edgecolors=TERRACOTTA,
+                    linewidths=1.3,
+                    zorder=5,
+                )
+
+        # Scenario-specific tick labels
+
+        if dimension == "moneyness":
+
+            tick_labels = [
+                f"{value:.0f}"
+                for value in scenario_values
+            ]
+
+        elif dimension == "volatility":
+
+            tick_labels = [
+                f"{value:.0%}"
+                for value in scenario_values
+            ]
+
+        else:
+
+            tick_labels = [
+                "1Y"
+                if np.isclose(value, 1.0)
+                else f"{round(value * 12)}M"
+                for value in scenario_values
+            ]
+
+        ax.set_xticks(x_positions)
+        ax.set_xticklabels(tick_labels)
+
+        ax.set_xlim(
+            -0.55,
+            len(scenario_values) - 0.45,
+        )
+
+        ax.set_ylim(
+            -y_limit,
+            y_limit,
+        )
+
+        ax.set_yticks([
+            -3,
+            -z_critical,
+            0,
+            z_critical,
+            3,
+        ])
+
+        ax.set_yticklabels([
+            "-3",
+            f"-{z_critical:.2f}",
+            "0",
+            f"+{z_critical:.2f}",
+            "+3",
+        ])
+
+        ax.set_xlabel(
+            x_label,
+            fontsize=10,
+            labelpad=8,
+        )
+
+        ax.set_ylabel(
+            "Z-score",
+            fontsize=10,
+            labelpad=8,
+        )
+
+        style_axis(ax)
+
+        ax.grid(
+            axis="x",
+            visible=False,
+        )
+
+        # Left-aligned panel titles
+
+        position = ax.get_position()
+
+        fig.text(
+            0.06,
+            position.y1 + 0.025,
+            panel_title,
+            fontsize=12,
+            fontweight="bold",
+            color=TEXT,
+            ha="left",
+        )
+
+    # --------------------------------------------------------
+    # 5) Shared legend
+    # --------------------------------------------------------
+
+    legend_handles = [
+        Line2D(
+            [0],
+            [0],
+            marker=style["marker"],
+            linestyle="none",
+            markerfacecolor=style["color"],
+            markeredgecolor=BG,
+            markersize=7,
+            label=style["label"],
+        )
+        for style in product_styles
+    ]
+
+    legend_handles.extend([
+        Patch(
+            facecolor=BLUE,
+            alpha=0.15,
+            edgecolor="none",
+            label="95% confidence region",
+        ),
+        Line2D(
+            [0],
+            [0],
+            marker="o",
+            linestyle="none",
+            markerfacecolor="none",
+            markeredgecolor=TERRACOTTA,
+            markeredgewidth=1.3,
+            markersize=9,
+            label="Statistical review",
+        ),
+    ])
+
+    fig.legend(
+        handles=legend_handles,
+        loc="lower center",
+        bbox_to_anchor=(0.5, 0.025),
+        ncol=3,
+        fontsize=8.5,
+        frameon=False,
+        labelcolor=MUTED,
+        handletextpad=0.6,
+        columnspacing=1.8,
+        labelspacing=0.8,
+    )
+
+    # --------------------------------------------------------
+    # 6) Export
+    # --------------------------------------------------------
+
+    save_figure(
+        fig,
+        "06_pricing_consistency.png",
+    )
+
 # --------------------------------------------------
-# 9. Main execution
+# 10. Main execution
 # --------------------------------------------------
 
 def main():
@@ -2069,6 +2491,9 @@ def main():
     plot_terminal_price_distribution(gbm_data)
     plot_european_option_pricing()
     plot_asian_option_pricing()
+
+    # Model validation
+    plot_pricing_consistency()
 
     # Release shared visualization data
     del gbm_data

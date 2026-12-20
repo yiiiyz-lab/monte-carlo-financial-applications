@@ -1,0 +1,589 @@
+scenario_id,validation_category,test_name,product_type,option_type,observed_value,reference_value,residual,tolerance,validation_status,notes,scenario_dimension,scenario_value
+moneyness_01,statistical,analytical_pricing_accuracy,european,call,0.406186337178136,0.3949538934955017,0.011232443682634319,0.02241294251038029,PASS,Nominal confidence interval comparison,moneyness,70.0
+moneyness_01,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,statistical,population_pricing_bounds,european,call,0.406186337178136,,0.0,1e-08,PASS,Lower=0.00000000; Upper=70.00000000; CI overlap with theoretical bounds,moneyness,70.0
+moneyness_01,statistical,analytical_pricing_accuracy,european,put,26.465635547399522,26.473897808727827,-0.008262261328304987,0.11503793134187085,PASS,Nominal confidence interval comparison,moneyness,70.0
+moneyness_01,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,statistical,population_pricing_bounds,european,put,26.465635547399522,,0.0,1e-08,PASS,Lower=26.07894392; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,70.0
+moneyness_01,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,statistical,population_pricing_bounds,arithmetic,call,0.005689474157661409,,0.0,1e-08,PASS,Lower=0.00000000; Upper=68.62392754; CI overlap with theoretical bounds,moneyness,70.0
+moneyness_01,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,statistical,population_pricing_bounds,arithmetic,put,27.466294593208058,,0.0,1e-08,PASS,Lower=27.45501638; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,70.0
+moneyness_01,statistical,analytical_pricing_accuracy,geometric,call,0.0030945940364592796,0.0044966297022144795,-0.0014020356657552,0.0011112385853150849,REVIEW,Nominal confidence interval comparison,moneyness,70.0
+moneyness_01,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,statistical,population_pricing_bounds,geometric,call,0.0030945940364592796,,0.0,1e-08,PASS,Lower=0.00000000; Upper=68.39100610; CI overlap with theoretical bounds,moneyness,70.0
+moneyness_01,statistical,analytical_pricing_accuracy,geometric,put,27.69724077872333,27.692434440240397,0.004806338482932659,0.06949392274014712,PASS,Nominal confidence interval comparison,moneyness,70.0
+moneyness_01,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,statistical,population_pricing_bounds,geometric,put,27.69724077872333,,0.0,1e-08,PASS,Lower=27.68793781; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,70.0
+moneyness_01,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,statistical,population_put_call_parity,european,call_put,-26.05944921022138,-26.078943915232326,0.019494705010945523,0.12404806660841013,PASS,Paired payoff estimator,moneyness,70.0
+moneyness_01,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,statistical,population_put_call_parity,arithmetic,call_put,-27.460605119050395,-27.455016376497362,-0.005588742553033654,0.07031006554987361,PASS,Paired payoff estimator,moneyness,70.0
+moneyness_01,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,statistical,population_put_call_parity,geometric,call_put,-27.69414618468687,-27.687937810538177,-0.0062083741486915756,0.06959749085663122,PASS,Paired payoff estimator,moneyness,70.0
+moneyness_01,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_01,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,70.0
+moneyness_02,statistical,analytical_pricing_accuracy,european,call,1.7138850319921433,1.7055733783817875,0.008311653610355796,0.049913183481835016,PASS,Nominal confidence interval comparison,moneyness,80.0
+moneyness_02,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,statistical,population_pricing_bounds,european,call,1.7138850319921433,,0.0,1e-08,PASS,Lower=0.00000000; Upper=80.00000000; CI overlap with theoretical bounds,moneyness,80.0
+moneyness_02,statistical,analytical_pricing_accuracy,european,put,17.77054928435482,17.7845172936141,-0.013968009259279768,0.11369770852970487,PASS,Nominal confidence interval comparison,moneyness,80.0
+moneyness_02,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,statistical,population_pricing_bounds,european,put,17.77054928435482,,0.0,1e-08,PASS,Lower=16.07894392; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,80.0
+moneyness_02,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,statistical,population_pricing_bounds,arithmetic,call,0.18214833886730725,,0.0,1e-08,PASS,Lower=0.00000000; Upper=78.42734576; CI overlap with theoretical bounds,moneyness,80.0
+moneyness_02,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,statistical,population_pricing_bounds,arithmetic,put,17.840133629891714,,0.0,1e-08,PASS,Lower=17.65159816; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,80.0
+moneyness_02,statistical,analytical_pricing_accuracy,geometric,call,0.1479455424978917,0.149645375945703,-0.0016998334478112997,0.009535172483402705,PASS,Nominal confidence interval comparison,moneyness,80.0
+moneyness_02,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,statistical,population_pricing_bounds,geometric,call,0.1479455424978917,,0.0,1e-08,PASS,Lower=0.00000000; Upper=78.16114983; CI overlap with theoretical bounds,moneyness,80.0
+moneyness_02,statistical,analytical_pricing_accuracy,geometric,put,18.072834908535413,18.067439457241903,0.005395451293509268,0.07632058185459416,PASS,Nominal confidence interval comparison,moneyness,80.0
+moneyness_02,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,statistical,population_pricing_bounds,geometric,put,18.072834908535413,,0.0,1e-08,PASS,Lower=17.91779408; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,80.0
+moneyness_02,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,statistical,population_put_call_parity,european,call_put,-16.05666425236268,-16.078943915232326,0.022279662869646444,0.1417692189810401,PASS,Paired payoff estimator,moneyness,80.0
+moneyness_02,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,statistical,population_put_call_parity,arithmetic,call_put,-17.65798529102441,-17.65159815667807,-0.006387134346340417,0.08035436062842698,PASS,Paired payoff estimator,moneyness,80.0
+moneyness_02,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,statistical,population_put_call_parity,geometric,call_put,-17.924889366037522,-17.917794081296204,-0.007095284741318153,0.07953998955043569,PASS,Paired payoff estimator,moneyness,80.0
+moneyness_02,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_02,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,80.0
+moneyness_03,statistical,analytical_pricing_accuracy,european,call,4.766931026441838,4.762439092216276,0.0044919342255616,0.08684311872130404,PASS,Nominal confidence interval comparison,moneyness,90.0
+moneyness_03,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,statistical,population_pricing_bounds,european,call,4.766931026441838,,0.0,1e-08,PASS,Lower=0.00000000; Upper=90.00000000; CI overlap with theoretical bounds,moneyness,90.0
+moneyness_03,statistical,analytical_pricing_accuracy,european,put,10.82081032094581,10.841383007448584,-0.020572686502774218,0.0998462765066473,PASS,Nominal confidence interval comparison,moneyness,90.0
+moneyness_03,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,statistical,population_pricing_bounds,european,put,10.82081032094581,,0.0,1e-08,PASS,Lower=6.07894392; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,90.0
+moneyness_03,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,statistical,population_pricing_bounds,arithmetic,call,1.4718756448309862,,0.0,1e-08,PASS,Lower=0.00000000; Upper=88.23076398; CI overlap with theoretical bounds,moneyness,90.0
+moneyness_03,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,statistical,population_pricing_bounds,arithmetic,put,9.327241107829405,,0.0,1e-08,PASS,Lower=7.84817994; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,90.0
+moneyness_03,statistical,analytical_pricing_accuracy,geometric,call,1.3559662423770893,1.3587722350363416,-0.002805992659252299,0.03272269563803089,PASS,Nominal confidence interval comparison,moneyness,90.0
+moneyness_03,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,statistical,population_pricing_bounds,geometric,call,1.3559662423770893,,0.0,1e-08,PASS,Lower=0.00000000; Upper=87.93129356; CI overlap with theoretical bounds,moneyness,90.0
+moneyness_03,statistical,analytical_pricing_accuracy,geometric,put,9.511598789765262,9.506422587090515,0.005176202674746833,0.07038825868350287,PASS,Nominal confidence interval comparison,moneyness,90.0
+moneyness_03,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,statistical,population_pricing_bounds,geometric,put,9.511598789765262,,0.0,1e-08,PASS,Lower=8.14765035; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,90.0
+moneyness_03,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,statistical,population_put_call_parity,european,call_put,-6.053879294503973,-6.078943915232323,0.02506462072834914,0.15949037135367014,PASS,Paired payoff estimator,moneyness,90.0
+moneyness_03,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,statistical,population_put_call_parity,arithmetic,call_put,-7.855365462998418,-7.848179936858818,-0.007185526139600107,0.09039865570698037,PASS,Paired payoff estimator,moneyness,90.0
+moneyness_03,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,statistical,population_put_call_parity,geometric,call_put,-8.155632547388173,-8.147650352054164,-0.00798219533400868,0.08948248824424015,PASS,Paired payoff estimator,moneyness,90.0
+moneyness_03,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_03,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,90.0
+moneyness_04,statistical,analytical_pricing_accuracy,european,call,9.926297346334403,9.925053717274437,0.0012436290599655564,0.1267934014624288,PASS,Nominal confidence interval comparison,moneyness,100.0
+moneyness_04,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,statistical,population_pricing_bounds,european,call,9.926297346334403,,0.0,1e-08,PASS,Lower=3.92105608; Upper=100.00000000; CI overlap with theoretical bounds,moneyness,100.0
+moneyness_04,statistical,analytical_pricing_accuracy,european,put,5.977391682979672,6.003997632506753,-0.026605949527080952,0.07880423637212643,PASS,Nominal confidence interval comparison,moneyness,100.0
+moneyness_04,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,statistical,population_pricing_bounds,european,put,5.977391682979672,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,100.0
+moneyness_04,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,statistical,population_pricing_bounds,arithmetic,call,5.531017582960675,,0.0,1e-08,PASS,Lower=1.95523828; Upper=98.03418220; CI overlap with theoretical bounds,moneyness,100.0
+moneyness_04,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,statistical,population_pricing_bounds,arithmetic,put,3.5837632179331047,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,100.0
+moneyness_04,statistical,analytical_pricing_accuracy,geometric,call,5.324051199046652,5.331997128205681,-0.007945929159029141,0.06660122360255824,PASS,Nominal confidence interval comparison,moneyness,100.0
+moneyness_04,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,statistical,population_pricing_bounds,geometric,call,5.324051199046652,,0.0,1e-08,PASS,Lower=1.62249338; Upper=97.70143729; CI overlap with theoretical bounds,moneyness,100.0
+moneyness_04,statistical,analytical_pricing_accuracy,geometric,put,3.7104269277854747,3.7095037510177757,0.00092317676769893,0.04913349112798428,PASS,Nominal confidence interval comparison,moneyness,100.0
+moneyness_04,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,statistical,population_pricing_bounds,geometric,put,3.7104269277854747,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,100.0
+moneyness_04,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,statistical,population_put_call_parity,european,call_put,3.948905663354731,3.92105608476768,0.02784957858705095,0.17721152372630017,PASS,Paired payoff estimator,moneyness,100.0
+moneyness_04,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,statistical,population_put_call_parity,arithmetic,call_put,1.9472543650275698,1.9552382829604615,-0.007983917932891771,0.10044295078553374,PASS,Paired payoff estimator,moneyness,100.0
+moneyness_04,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,statistical,population_put_call_parity,geometric,call_put,1.6136242712611775,1.6224933771878918,-0.008869105926714305,0.09942498693804461,PASS,Paired payoff estimator,moneyness,100.0
+moneyness_04,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_04,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,100.0
+moneyness_05,statistical,analytical_pricing_accuracy,european,call,16.98174651716637,16.968678030503895,0.013068486662476175,0.16382259380179734,PASS,Nominal confidence interval comparison,moneyness,110.0
+moneyness_05,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,statistical,population_pricing_bounds,european,call,16.98174651716637,,0.0,1e-08,PASS,Lower=13.92105608; Upper=110.00000000; CI overlap with theoretical bounds,moneyness,110.0
+moneyness_05,statistical,analytical_pricing_accuracy,european,put,3.0300558959529327,3.0476219457362106,-0.017566049783277915,0.05704523443878118,PASS,Nominal confidence interval comparison,moneyness,110.0
+moneyness_05,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,statistical,population_pricing_bounds,european,put,3.0300558959529327,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,110.0
+moneyness_05,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,statistical,population_pricing_bounds,arithmetic,call,12.714365409965342,,0.0,1e-08,PASS,Lower=11.75865650; Upper=107.83760042; CI overlap with theoretical bounds,moneyness,110.0
+moneyness_05,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,statistical,population_pricing_bounds,arithmetic,put,0.9644912169117821,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,110.0
+moneyness_05,statistical,analytical_pricing_accuracy,geometric,call,12.422113696775641,12.434128475019882,-0.012014778244241242,0.09643000816707575,PASS,Nominal confidence interval comparison,moneyness,110.0
+moneyness_05,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,statistical,population_pricing_bounds,geometric,call,12.422113696775641,,0.0,1e-08,PASS,Lower=11.39263711; Upper=107.47158102; CI overlap with theoretical bounds,moneyness,110.0
+moneyness_05,statistical,analytical_pricing_accuracy,geometric,put,1.0392326068651134,1.0414913685899638,-0.0022587617248504,0.026054050445737942,PASS,Nominal confidence interval comparison,moneyness,110.0
+moneyness_05,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,statistical,population_pricing_bounds,geometric,put,1.0392326068651134,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,110.0
+moneyness_05,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,statistical,population_put_call_parity,european,call_put,13.951690621213436,13.921056084767683,0.030634536445752758,0.19493267609893017,PASS,Paired payoff estimator,moneyness,110.0
+moneyness_05,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,statistical,population_put_call_parity,arithmetic,call_put,11.749874193053557,11.758656502779742,-0.008782309726184323,0.1104872458640871,PASS,Paired payoff estimator,moneyness,110.0
+moneyness_05,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,statistical,population_put_call_parity,geometric,call_put,11.382881089910526,11.392637106429905,-0.009756016519379074,0.10936748563184907,PASS,Paired payoff estimator,moneyness,110.0
+moneyness_05,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_05,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,110.0
+moneyness_06,statistical,analytical_pricing_accuracy,european,call,25.382362413635636,25.356437181309673,0.025925232325963776,0.19532124279800245,PASS,Nominal confidence interval comparison,moneyness,120.0
+moneyness_06,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,statistical,population_pricing_bounds,european,call,25.382362413635636,,0.0,1e-08,PASS,Lower=23.92105608; Upper=120.00000000; CI overlap with theoretical bounds,moneyness,120.0
+moneyness_06,statistical,analytical_pricing_accuracy,european,put,1.4278868345634936,1.4353810965419793,-0.007494261978485683,0.03875680748091433,PASS,Nominal confidence interval comparison,moneyness,120.0
+moneyness_06,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,statistical,population_pricing_bounds,european,put,1.4278868345634936,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,120.0
+moneyness_06,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,statistical,population_pricing_bounds,arithmetic,call,21.736584805411656,,0.0,1e-08,PASS,Lower=21.56207472; Upper=117.64101864; CI overlap with theoretical bounds,moneyness,120.0
+moneyness_06,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,statistical,population_pricing_bounds,arithmetic,put,0.18409078433210732,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,120.0
+moneyness_06,statistical,analytical_pricing_accuracy,geometric,call,21.368033006647998,21.377170804043214,-0.009137797395215586,0.115752909179085,PASS,Nominal confidence interval comparison,moneyness,120.0
+moneyness_06,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,statistical,population_pricing_bounds,geometric,call,21.368033006647998,,0.0,1e-08,PASS,Lower=21.16278084; Upper=117.24172475; CI overlap with theoretical bounds,moneyness,120.0
+moneyness_06,statistical,analytical_pricing_accuracy,geometric,put,0.21589509808811855,0.21438996837135643,0.0015051297167621158,0.011280835616612327,PASS,Nominal confidence interval comparison,moneyness,120.0
+moneyness_06,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,statistical,population_pricing_bounds,geometric,put,0.21589509808811855,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,120.0
+moneyness_06,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,statistical,population_put_call_parity,european,call_put,23.954475579072138,23.92105608476767,0.03341949430446789,0.2126538284715602,PASS,Paired payoff estimator,moneyness,120.0
+moneyness_06,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,statistical,population_put_call_parity,arithmetic,call_put,21.55249402107955,21.56207472259902,-0.009580701519471546,0.12053154094264047,PASS,Paired payoff estimator,moneyness,120.0
+moneyness_06,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,statistical,population_put_call_parity,geometric,call_put,21.15213790855988,21.162780835671864,-0.010642927111984335,0.11930998432565354,PASS,Paired payoff estimator,moneyness,120.0
+moneyness_06,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_06,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,120.0
+moneyness_07,statistical,analytical_pricing_accuracy,european,call,34.59476396783777,34.5563627786798,0.03840118915797319,0.221475205717211,PASS,Nominal confidence interval comparison,moneyness,130.0
+moneyness_07,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,statistical,population_pricing_bounds,european,call,34.59476396783777,,0.0,1e-08,PASS,Lower=33.92105608; Upper=130.00000000; CI overlap with theoretical bounds,moneyness,130.0
+moneyness_07,statistical,analytical_pricing_accuracy,european,put,0.6375034309069271,0.6353066939121153,0.002196736994811821,0.02514901241120827,PASS,Nominal confidence interval comparison,moneyness,130.0
+moneyness_07,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,statistical,population_pricing_bounds,european,put,0.6375034309069271,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,130.0
+moneyness_07,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,statistical,population_pricing_bounds,arithmetic,call,31.38161460040348,,0.0,1e-08,PASS,Lower=31.36549294; Upper=127.44443686; CI overlap with theoretical bounds,moneyness,130.0
+moneyness_07,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,statistical,population_pricing_bounds,arithmetic,put,0.02650075129794488,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,130.0
+moneyness_07,statistical,analytical_pricing_accuracy,geometric,call,30.95677795132924,30.96664837691914,-0.009870425589898701,0.1285246115694212,PASS,Nominal confidence interval comparison,moneyness,130.0
+moneyness_07,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,statistical,population_pricing_bounds,geometric,call,30.95677795132924,,0.0,1e-08,PASS,Lower=30.93292456; Upper=127.01186848; CI overlap with theoretical bounds,moneyness,130.0
+moneyness_07,statistical,analytical_pricing_accuracy,geometric,put,0.03538322412001211,0.033723812005263316,0.0016594121147487928,0.004394934642209801,PASS,Nominal confidence interval comparison,moneyness,130.0
+moneyness_07,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,statistical,population_pricing_bounds,geometric,put,0.03538322412001211,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,moneyness,130.0
+moneyness_07,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,statistical,population_put_call_parity,european,call_put,33.957260536930846,33.921056084767685,0.036204452163161704,0.23037498084419022,PASS,Paired payoff estimator,moneyness,130.0
+moneyness_07,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,statistical,population_put_call_parity,arithmetic,call_put,31.355113849105535,31.365492942418285,-0.010379093312749887,0.13057583602119385,PASS,Paired payoff estimator,moneyness,130.0
+moneyness_07,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,statistical,population_put_call_parity,geometric,call_put,30.92139472720923,30.93292456491388,-0.011529837704649992,0.129252483019458,PASS,Paired payoff estimator,moneyness,130.0
+moneyness_07,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+moneyness_07,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,moneyness,130.0
+volatility_01,statistical,analytical_pricing_accuracy,european,call,6.179276501726573,6.178461553404809,0.0008149483217643194,0.06544977130847672,PASS,Nominal confidence interval comparison,volatility,0.1
+volatility_01,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,statistical,population_pricing_bounds,european,call,6.179276501726573,,0.0,1e-08,PASS,Lower=3.92105608; Upper=100.00000000; CI overlap with theoretical bounds,volatility,0.1
+volatility_01,statistical,analytical_pricing_accuracy,european,put,2.2443582011244145,2.257405468637131,-0.013047267512716676,0.03619371002660986,PASS,Nominal confidence interval comparison,volatility,0.1
+volatility_01,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,statistical,population_pricing_bounds,european,put,2.2443582011244145,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,volatility,0.1
+volatility_01,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,statistical,population_pricing_bounds,arithmetic,call,3.3550869817908286,,0.0,1e-08,PASS,Lower=1.95523828; Upper=98.03418220; CI overlap with theoretical bounds,volatility,0.1
+volatility_01,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,statistical,population_pricing_bounds,arithmetic,put,1.4038608706081444,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,volatility,0.1
+volatility_01,statistical,analytical_pricing_accuracy,geometric,call,3.292073979002226,3.2969429072859895,-0.004868928283763285,0.035342600739460286,PASS,Nominal confidence interval comparison,volatility,0.1
+volatility_01,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,statistical,population_pricing_bounds,geometric,call,3.292073979002226,,0.0,1e-08,PASS,Lower=1.86704869; Upper=97.94599260; CI overlap with theoretical bounds,volatility,0.1
+volatility_01,statistical,analytical_pricing_accuracy,geometric,put,1.4292642974370366,1.4298942211841745,-0.0006299237471378838,0.022366022949088793,PASS,Nominal confidence interval comparison,volatility,0.1
+volatility_01,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,statistical,population_pricing_bounds,geometric,put,1.4292642974370366,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,volatility,0.1
+volatility_01,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,statistical,population_put_call_parity,european,call_put,3.934918300602159,3.92105608476768,0.013862215834478775,0.08789034200273976,PASS,Paired payoff estimator,volatility,0.1
+volatility_01,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,statistical,population_put_call_parity,arithmetic,call_put,1.9512261111826845,1.9552382829604615,-0.004012171777777018,0.050038601354928464,PASS,Paired payoff estimator,volatility,0.1
+volatility_01,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,statistical,population_put_call_parity,geometric,call_put,1.8628096815651898,1.867048686101815,-0.004239004536625179,0.04972276020350126,PASS,Paired payoff estimator,volatility,0.1
+volatility_01,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_01,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.1
+volatility_02,statistical,analytical_pricing_accuracy,european,call,9.926297346334403,9.925053717274437,0.0012436290599655564,0.1267934014624288,PASS,Nominal confidence interval comparison,volatility,0.2
+volatility_02,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,statistical,population_pricing_bounds,european,call,9.926297346334403,,0.0,1e-08,PASS,Lower=3.92105608; Upper=100.00000000; CI overlap with theoretical bounds,volatility,0.2
+volatility_02,statistical,analytical_pricing_accuracy,european,put,5.977391682979672,6.003997632506753,-0.026605949527080952,0.07880423637212643,PASS,Nominal confidence interval comparison,volatility,0.2
+volatility_02,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,statistical,population_pricing_bounds,european,put,5.977391682979672,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,volatility,0.2
+volatility_02,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,statistical,population_pricing_bounds,arithmetic,call,5.531017582960675,,0.0,1e-08,PASS,Lower=1.95523828; Upper=98.03418220; CI overlap with theoretical bounds,volatility,0.2
+volatility_02,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,statistical,population_pricing_bounds,arithmetic,put,3.5837632179331047,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,volatility,0.2
+volatility_02,statistical,analytical_pricing_accuracy,geometric,call,5.324051199046652,5.331997128205681,-0.007945929159029141,0.06660122360255824,PASS,Nominal confidence interval comparison,volatility,0.2
+volatility_02,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,statistical,population_pricing_bounds,geometric,call,5.324051199046652,,0.0,1e-08,PASS,Lower=1.62249338; Upper=97.70143729; CI overlap with theoretical bounds,volatility,0.2
+volatility_02,statistical,analytical_pricing_accuracy,geometric,put,3.7104269277854747,3.7095037510177757,0.00092317676769893,0.04913349112798428,PASS,Nominal confidence interval comparison,volatility,0.2
+volatility_02,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,statistical,population_pricing_bounds,geometric,put,3.7104269277854747,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,volatility,0.2
+volatility_02,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,statistical,population_put_call_parity,european,call_put,3.948905663354731,3.92105608476768,0.02784957858705095,0.17721152372630017,PASS,Paired payoff estimator,volatility,0.2
+volatility_02,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,statistical,population_put_call_parity,arithmetic,call_put,1.9472543650275698,1.9552382829604615,-0.007983917932891771,0.10044295078553374,PASS,Paired payoff estimator,volatility,0.2
+volatility_02,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,statistical,population_put_call_parity,geometric,call_put,1.6136242712611775,1.6224933771878918,-0.008869105926714305,0.09942498693804461,PASS,Paired payoff estimator,volatility,0.2
+volatility_02,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_02,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.2
+volatility_03,statistical,analytical_pricing_accuracy,european,call,13.755314523476352,13.753264647243569,0.0020498762327836317,0.19565852216302027,PASS,Nominal confidence interval comparison,volatility,0.3
+volatility_03,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,statistical,population_pricing_bounds,european,call,13.755314523476352,,0.0,1e-08,PASS,Lower=3.92105608; Upper=100.00000000; CI overlap with theoretical bounds,volatility,0.3
+volatility_03,statistical,analytical_pricing_accuracy,european,put,9.791530639916026,9.832208562475877,-0.040677922559851254,0.11664313470351804,PASS,Nominal confidence interval comparison,volatility,0.3
+volatility_03,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,statistical,population_pricing_bounds,european,put,9.791530639916026,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,volatility,0.3
+volatility_03,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,statistical,population_pricing_bounds,arithmetic,call,7.744731852960363,,0.0,1e-08,PASS,Lower=1.95523828; Upper=98.03418220; CI overlap with theoretical bounds,volatility,0.3
+volatility_03,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,statistical,population_pricing_bounds,arithmetic,put,5.801429171743568,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,volatility,0.3
+volatility_03,statistical,analytical_pricing_accuracy,geometric,call,7.3062008368622475,7.318050304905319,-0.011849468043071631,0.09919229518686806,PASS,Nominal confidence interval comparison,volatility,0.3
+volatility_03,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,statistical,population_pricing_bounds,geometric,call,7.3062008368622475,,0.0,1e-08,PASS,Lower=1.21625736; Upper=97.29520128; CI overlap with theoretical bounds,volatility,0.3
+volatility_03,statistical,analytical_pricing_accuracy,geometric,put,6.103918848159842,6.101792939912177,0.0021259082476650093,0.07443524694748017,PASS,Nominal confidence interval comparison,volatility,0.3
+volatility_03,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,statistical,population_pricing_bounds,geometric,put,6.103918848159842,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,volatility,0.3
+volatility_03,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,statistical,population_put_call_parity,european,call_put,3.9637838835603296,3.92105608476768,0.04272779879264954,0.2694139139251932,PASS,Paired payoff estimator,volatility,0.3
+volatility_03,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,statistical,population_put_call_parity,arithmetic,call_put,1.9433026812167953,1.9552382829604615,-0.011935601743666258,0.15160518831136502,PASS,Paired payoff estimator,volatility,0.3
+volatility_03,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,statistical,population_put_call_parity,geometric,call_put,1.2022819887024054,1.2162573649931354,-0.01397537629072998,0.14910557532071395,PASS,Paired payoff estimator,volatility,0.3
+volatility_03,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_03,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.3
+volatility_04,statistical,analytical_pricing_accuracy,european,call,17.586940434590563,17.578286805283774,0.008653629306788702,0.273344190257014,PASS,Nominal confidence interval comparison,volatility,0.4
+volatility_04,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,statistical,population_pricing_bounds,european,call,17.586940434590563,,0.0,1e-08,PASS,Lower=3.92105608; Upper=100.00000000; CI overlap with theoretical bounds,volatility,0.4
+volatility_04,statistical,analytical_pricing_accuracy,european,put,13.606269747548833,13.65723072051609,-0.05096097296725688,0.1500805387985268,PASS,Nominal confidence interval comparison,volatility,0.4
+volatility_04,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,statistical,population_pricing_bounds,european,put,13.606269747548833,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,volatility,0.4
+volatility_04,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,statistical,population_pricing_bounds,arithmetic,call,9.95959039183602,,0.0,1e-08,PASS,Lower=1.95523828; Upper=98.03418220; CI overlap with theoretical bounds,volatility,0.4
+volatility_04,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,statistical,population_pricing_bounds,arithmetic,put,8.020215058703098,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,volatility,0.4
+volatility_04,statistical,analytical_pricing_accuracy,geometric,call,9.200803564237491,9.217373009164206,-0.016569444926714638,0.13317489464731255,PASS,Nominal confidence interval comparison,volatility,0.4
+volatility_04,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,statistical,population_pricing_bounds,geometric,call,9.200803564237491,,0.0,1e-08,PASS,Lower=0.65036307; Upper=96.72930698; CI overlap with theoretical bounds,volatility,0.4
+volatility_04,statistical,analytical_pricing_accuracy,geometric,put,8.570083100786041,8.567009943980032,0.0030731568060087255,0.09825640132824072,PASS,Nominal confidence interval comparison,volatility,0.4
+volatility_04,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,statistical,population_pricing_bounds,geometric,put,8.570083100786041,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,volatility,0.4
+volatility_04,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,statistical,population_put_call_parity,european,call_put,3.980670687041731,3.92105608476768,0.05961460227405091,0.36607549108842324,PASS,Paired payoff estimator,volatility,0.4
+volatility_04,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,statistical,population_put_call_parity,arithmetic,call_put,1.939375333132923,1.9552382829604615,-0.015862949827538442,0.20393156392686856,PASS,Paired payoff estimator,volatility,0.4
+volatility_04,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,statistical,population_put_call_parity,geometric,call_put,0.6307204634514497,0.6503630651841658,-0.019642601732716036,0.198761993669039,PASS,Paired payoff estimator,volatility,0.4
+volatility_04,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_04,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.4
+volatility_05,statistical,analytical_pricing_accuracy,european,call,21.398487291208106,21.375371691417648,0.023115599790457964,0.3612743518898984,PASS,Nominal confidence interval comparison,volatility,0.5
+volatility_05,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,statistical,population_pricing_bounds,european,call,21.398487291208106,,0.0,1e-08,PASS,Lower=3.92105608; Upper=100.00000000; CI overlap with theoretical bounds,volatility,0.5
+volatility_05,statistical,analytical_pricing_accuracy,european,put,17.397498832990344,17.454315606649963,-0.05681677365961946,0.17949792977774304,PASS,Nominal confidence interval comparison,volatility,0.5
+volatility_05,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,statistical,population_pricing_bounds,european,put,17.397498832990344,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,volatility,0.5
+volatility_05,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,statistical,population_pricing_bounds,arithmetic,call,12.166719469241086,,0.0,1e-08,PASS,Lower=1.95523828; Upper=98.03418220; CI overlap with theoretical bounds,volatility,0.5
+volatility_05,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,statistical,population_pricing_bounds,arithmetic,put,10.231246812454863,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,volatility,0.5
+volatility_05,statistical,analytical_pricing_accuracy,geometric,call,10.997844251330681,11.018868518155355,-0.021024266824673177,0.16853303274562634,PASS,Nominal confidence interval comparison,volatility,0.5
+volatility_05,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,statistical,population_pricing_bounds,geometric,call,10.997844251330681,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.00656224; CI overlap with theoretical bounds,volatility,0.5
+volatility_05,statistical,analytical_pricing_accuracy,geometric,put,11.096186688599703,11.091250193468776,0.004936495130927199,0.12059375465891253,PASS,Nominal confidence interval comparison,volatility,0.5
+volatility_05,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,statistical,population_pricing_bounds,geometric,put,11.096186688599703,,0.0,1e-08,PASS,Lower=0.07238168; Upper=96.07894392; CI overlap with theoretical bounds,volatility,0.5
+volatility_05,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,statistical,population_put_call_parity,european,call_put,4.000988458217761,3.92105608476768,0.07993237345008097,0.46898162442573343,PASS,Paired payoff estimator,volatility,0.5
+volatility_05,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,statistical,population_put_call_parity,arithmetic,call_put,1.9354726567862224,1.9552382829604615,-0.01976562617423916,0.25785277670244156,PASS,Paired payoff estimator,volatility,0.5
+volatility_05,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,statistical,population_put_call_parity,geometric,call_put,-0.09834243726902384,-0.07238167531342043,-0.0259607619556034,0.24839117474494904,PASS,Paired payoff estimator,volatility,0.5
+volatility_05,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+volatility_05,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,volatility,0.5
+maturity_01,statistical,analytical_pricing_accuracy,european,call,2.4660159369018495,2.4693615361246657,-0.003345599222816187,0.03133573018994046,PASS,Nominal confidence interval comparison,maturity,0.08333333333333333
+maturity_01,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,statistical,population_pricing_bounds,european,call,2.4660159369018495,,0.0,1e-08,PASS,Lower=0.33277839; Upper=100.00000000; CI overlap with theoretical bounds,maturity,0.08333333333333333
+maturity_01,statistical,analytical_pricing_accuracy,european,put,2.1300551203006464,2.136583141576992,-0.0065280212763454415,0.027414792220104456,PASS,Nominal confidence interval comparison,maturity,0.08333333333333333
+maturity_01,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,statistical,population_pricing_bounds,european,put,2.1300551203006464,,0.0,1e-08,PASS,Lower=0.00000000; Upper=99.66722161; CI overlap with theoretical bounds,maturity,0.08333333333333333
+maturity_01,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,statistical,population_pricing_bounds,arithmetic,call,1.4475454705937503,,0.0,1e-08,PASS,Lower=0.17422026; Upper=99.84144187; CI overlap with theoretical bounds,maturity,0.08333333333333333
+maturity_01,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,statistical,population_pricing_bounds,arithmetic,put,1.2886768176344312,,0.0,1e-08,PASS,Lower=0.00000000; Upper=99.66722161; CI overlap with theoretical bounds,maturity,0.08333333333333333
+maturity_01,statistical,analytical_pricing_accuracy,geometric,call,1.4327782813876517,1.4480640105463376,-0.015285729158685868,0.018319061091725094,PASS,Nominal confidence interval comparison,maturity,0.08333333333333333
+maturity_01,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,statistical,population_pricing_bounds,geometric,call,1.4327782813876517,,0.0,1e-08,PASS,Lower=0.14650715; Upper=99.81372875; CI overlap with theoretical bounds,maturity,0.08333333333333333
+maturity_01,statistical,analytical_pricing_accuracy,geometric,put,1.3014551948338404,1.3015568637232389,-0.00010166888939844299,0.016783561128558666,PASS,Nominal confidence interval comparison,maturity,0.08333333333333333
+maturity_01,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,statistical,population_pricing_bounds,geometric,put,1.3014551948338404,,0.0,1e-08,PASS,Lower=0.00000000; Upper=99.66722161; CI overlap with theoretical bounds,maturity,0.08333333333333333
+maturity_01,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,statistical,population_put_call_parity,european,call_put,0.3359608166012028,0.33277839454766545,0.0031824220535373593,0.0504047999225474,PASS,Paired payoff estimator,maturity,0.08333333333333333
+maturity_01,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,statistical,population_put_call_parity,arithmetic,call_put,0.15886865295931912,0.17422026356728604,-0.015351610607966915,0.030088350470511744,PASS,Paired payoff estimator,maturity,0.08333333333333333
+maturity_01,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,statistical,population_put_call_parity,geometric,call_put,0.1313230865538116,0.14650714682310603,-0.01518406026929442,0.030063397733177327,PASS,Paired payoff estimator,maturity,0.08333333333333333
+maturity_01,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_01,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.08333333333333333
+maturity_02,statistical,analytical_pricing_accuracy,european,call,4.496952276555867,4.485236409022086,0.011715867533781399,0.05726136918631838,PASS,Nominal confidence interval comparison,maturity,0.25
+maturity_02,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,statistical,population_pricing_bounds,european,call,4.496952276555867,,0.0,1e-08,PASS,Lower=0.99501663; Upper=100.00000000; CI overlap with theoretical bounds,maturity,0.25
+maturity_02,statistical,analytical_pricing_accuracy,european,put,3.4368876902122323,3.4902197839388904,-0.05333209372665815,0.044950613472682324,REVIEW,Nominal confidence interval comparison,maturity,0.25
+maturity_02,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,statistical,population_pricing_bounds,european,put,3.4368876902122323,,0.0,1e-08,PASS,Lower=0.00000000; Upper=99.00498337; CI overlap with theoretical bounds,maturity,0.25
+maturity_02,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,statistical,population_pricing_bounds,arithmetic,call,2.5946980180042143,,0.0,1e-08,PASS,Lower=0.50457630; Upper=99.50955967; CI overlap with theoretical bounds,maturity,0.25
+maturity_02,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,statistical,population_pricing_bounds,arithmetic,put,2.0516602354902265,,0.0,1e-08,PASS,Lower=0.00000000; Upper=99.00498337; CI overlap with theoretical bounds,maturity,0.25
+maturity_02,statistical,analytical_pricing_accuracy,geometric,call,2.5476018038693944,2.528835557056646,0.0187662468127483,0.03220986655004072,PASS,Nominal confidence interval comparison,maturity,0.25
+maturity_02,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,statistical,population_pricing_bounds,geometric,call,2.5476018038693944,,0.0,1e-08,PASS,Lower=0.42129291; Upper=99.42627629; CI overlap with theoretical bounds,maturity,0.25
+maturity_02,statistical,analytical_pricing_accuracy,geometric,put,2.087775747589865,2.107542644737757,-0.01976689714789215,0.027342067175410732,PASS,Nominal confidence interval comparison,maturity,0.25
+maturity_02,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,statistical,population_pricing_bounds,geometric,put,2.087775747589865,,0.0,1e-08,PASS,Lower=0.00000000; Upper=99.00498337; CI overlap with theoretical bounds,maturity,0.25
+maturity_02,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,statistical,population_put_call_parity,european,call_put,1.060064586343635,0.9950166250831787,0.06504796126045642,0.08760330635561663,PASS,Paired payoff estimator,maturity,0.25
+maturity_02,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,statistical,population_put_call_parity,arithmetic,call_put,0.5430377825139885,0.50457629965881,0.038461482855178475,0.051144742477782106,PASS,Paired payoff estimator,maturity,0.25
+maturity_02,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,statistical,population_put_call_parity,geometric,call_put,0.45982605627952916,0.42129291231889615,0.03853314396063301,0.05101334923766258,PASS,Paired payoff estimator,maturity,0.25
+maturity_02,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_02,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.25
+maturity_03,statistical,analytical_pricing_accuracy,european,call,6.713197436381266,6.627078013614728,0.08611942276653828,0.08507643148571638,REVIEW,Nominal confidence interval comparison,maturity,0.5
+maturity_03,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,statistical,population_pricing_bounds,european,call,6.713197436381266,,0.0,1e-08,PASS,Lower=1.98013267; Upper=100.00000000; CI overlap with theoretical bounds,maturity,0.5
+maturity_03,statistical,analytical_pricing_accuracy,european,put,4.619695386481131,4.646945344290259,-0.02724995780912831,0.06041610645485268,PASS,Nominal confidence interval comparison,maturity,0.5
+maturity_03,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,statistical,population_pricing_bounds,european,put,4.619695386481131,,0.0,1e-08,PASS,Lower=0.00000000; Upper=98.01986733; CI overlap with theoretical bounds,maturity,0.5
+maturity_03,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,statistical,population_pricing_bounds,arithmetic,call,3.8047697599306716,,0.0,1e-08,PASS,Lower=0.99462401; Upper=99.01449134; CI overlap with theoretical bounds,maturity,0.5
+maturity_03,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,statistical,population_pricing_bounds,arithmetic,put,2.740334642971124,,0.0,1e-08,PASS,Lower=0.00000000; Upper=98.01986733; CI overlap with theoretical bounds,maturity,0.5
+maturity_03,statistical,analytical_pricing_accuracy,geometric,call,3.706263483217412,3.655449974844373,0.050813508373038996,0.04639557767277882,REVIEW,Nominal confidence interval comparison,maturity,0.5
+maturity_03,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,statistical,population_pricing_bounds,geometric,call,3.706263483217412,,0.0,1e-08,PASS,Lower=0.82810031; Upper=98.84796764; CI overlap with theoretical bounds,maturity,0.5
+maturity_03,statistical,analytical_pricing_accuracy,geometric,put,2.8089285219108895,2.827349663913284,-0.01842114200239431,0.036997400176175116,PASS,Nominal confidence interval comparison,maturity,0.5
+maturity_03,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,statistical,population_pricing_bounds,geometric,put,2.8089285219108895,,0.0,1e-08,PASS,Lower=0.00000000; Upper=98.01986733; CI overlap with theoretical bounds,maturity,0.5
+maturity_03,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,statistical,population_put_call_parity,european,call_put,2.0935020499001356,1.9801326693244645,0.11336938057567103,0.1251143306625614,PASS,Paired payoff estimator,maturity,0.5
+maturity_03,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,statistical,population_put_call_parity,arithmetic,call_put,1.0644351169595463,0.9946240127455174,0.06981110421402892,0.071918908864908,PASS,Paired payoff estimator,maturity,0.5
+maturity_03,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,statistical,population_put_call_parity,geometric,call_put,0.8973349613065226,0.8281003109310965,0.06923465037542609,0.07156164739292496,PASS,Paired payoff estimator,maturity,0.5
+maturity_03,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_03,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,maturity,0.5
+maturity_04,statistical,analytical_pricing_accuracy,european,call,9.926297346334403,9.925053717274437,0.0012436290599655564,0.1267934014624288,PASS,Nominal confidence interval comparison,maturity,1.0
+maturity_04,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,statistical,population_pricing_bounds,european,call,9.926297346334403,,0.0,1e-08,PASS,Lower=3.92105608; Upper=100.00000000; CI overlap with theoretical bounds,maturity,1.0
+maturity_04,statistical,analytical_pricing_accuracy,european,put,5.977391682979672,6.003997632506753,-0.026605949527080952,0.07880423637212643,PASS,Nominal confidence interval comparison,maturity,1.0
+maturity_04,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,statistical,population_pricing_bounds,european,put,5.977391682979672,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,maturity,1.0
+maturity_04,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,statistical,population_pricing_bounds,arithmetic,call,5.531017582960675,,0.0,1e-08,PASS,Lower=1.95523828; Upper=98.03418220; CI overlap with theoretical bounds,maturity,1.0
+maturity_04,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,statistical,population_pricing_bounds,arithmetic,put,3.5837632179331047,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,maturity,1.0
+maturity_04,statistical,analytical_pricing_accuracy,geometric,call,5.324051199046652,5.331997128205681,-0.007945929159029141,0.06660122360255824,PASS,Nominal confidence interval comparison,maturity,1.0
+maturity_04,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,statistical,population_pricing_bounds,geometric,call,5.324051199046652,,0.0,1e-08,PASS,Lower=1.62249338; Upper=97.70143729; CI overlap with theoretical bounds,maturity,1.0
+maturity_04,statistical,analytical_pricing_accuracy,geometric,put,3.7104269277854747,3.7095037510177757,0.00092317676769893,0.04913349112798428,PASS,Nominal confidence interval comparison,maturity,1.0
+maturity_04,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,statistical,population_pricing_bounds,geometric,put,3.7104269277854747,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,maturity,1.0
+maturity_04,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,statistical,population_put_call_parity,european,call_put,3.948905663354731,3.92105608476768,0.02784957858705095,0.17721152372630017,PASS,Paired payoff estimator,maturity,1.0
+maturity_04,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,statistical,population_put_call_parity,arithmetic,call_put,1.9472543650275698,1.9552382829604615,-0.007983917932891771,0.10044295078553374,PASS,Paired payoff estimator,maturity,1.0
+maturity_04,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,statistical,population_put_call_parity,geometric,call_put,1.6136242712611775,1.6224933771878918,-0.008869105926714305,0.09942498693804461,PASS,Paired payoff estimator,maturity,1.0
+maturity_04,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+maturity_04,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,maturity,1.0
+cross_scenario,numerical,spot_price_monotonicity,european,call,0.0,0.0,0.0,1e-08,PASS,Shared random shocks across spot scenarios,,
+cross_scenario,numerical,spot_price_convexity,european,call,0.0,0.0,0.0,1e-08,PASS,,,
+cross_scenario,numerical,spot_price_monotonicity,european,put,0.0,0.0,0.0,1e-08,PASS,Shared random shocks across spot scenarios,,
+cross_scenario,numerical,spot_price_convexity,european,put,0.0,0.0,0.0,1e-08,PASS,,,
+cross_scenario,numerical,spot_price_monotonicity,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,Shared random shocks across spot scenarios,,
+cross_scenario,numerical,spot_price_convexity,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,,
+cross_scenario,numerical,spot_price_monotonicity,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,Shared random shocks across spot scenarios,,
+cross_scenario,numerical,spot_price_convexity,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,,
+cross_scenario,numerical,spot_price_monotonicity,geometric,call,0.0,0.0,0.0,1e-08,PASS,Shared random shocks across spot scenarios,,
+cross_scenario,numerical,spot_price_convexity,geometric,call,0.0,0.0,0.0,1e-08,PASS,,,
+cross_scenario,numerical,spot_price_monotonicity,geometric,put,0.0,0.0,0.0,1e-08,PASS,Shared random shocks across spot scenarios,,
+cross_scenario,numerical,spot_price_convexity,geometric,put,0.0,0.0,0.0,1e-08,PASS,,,
+cross_scenario,numerical,analytical_volatility_monotonicity,european,call,0.0,0.0,0.0,1e-08,PASS,,,
+cross_scenario,numerical,analytical_volatility_monotonicity,european,put,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,statistical,analytical_pricing_accuracy,european,call,3.9210560861632646,3.9210560847676845,1.3955800959308817e-09,8.76411627465072e-09,PASS,Nominal confidence interval comparison,,
+near_zero_volatility,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,statistical,population_pricing_bounds,european,call,3.9210560861632646,,0.0,1e-08,PASS,Lower=3.92105608; Upper=100.00000000; CI overlap with theoretical bounds,,
+near_zero_volatility,statistical,analytical_pricing_accuracy,european,put,0.0,0.0,0.0,0.0,PASS,Nominal confidence interval comparison,,
+near_zero_volatility,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,statistical,population_pricing_bounds,european,put,0.0,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,,
+near_zero_volatility,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,statistical,population_pricing_bounds,arithmetic,call,1.9552382825553778,,0.0,1e-08,PASS,Lower=1.95523828; Upper=98.03418220; CI overlap with theoretical bounds,,
+near_zero_volatility,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,statistical,population_pricing_bounds,arithmetic,put,0.0,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,,
+near_zero_volatility,statistical,analytical_pricing_accuracy,geometric,call,1.948703078298674,1.9487030787060067,-4.073326120845877e-10,4.973323274876053e-09,PASS,Nominal confidence interval comparison,,
+near_zero_volatility,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,numerical,sample_based_pricing_bounds,geometric,call,3.774758283725532e-15,0.0,3.774758283725532e-15,1e-08,PASS,,,
+near_zero_volatility,statistical,population_pricing_bounds,geometric,call,1.948703078298674,,0.0,1e-08,PASS,Lower=1.94870308; Upper=98.02764699; CI overlap with theoretical bounds,,
+near_zero_volatility,statistical,analytical_pricing_accuracy,geometric,put,0.0,0.0,0.0,0.0,PASS,Nominal confidence interval comparison,,
+near_zero_volatility,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,statistical,population_pricing_bounds,geometric,put,0.0,,0.0,1e-08,PASS,Lower=0.00000000; Upper=96.07894392; CI overlap with theoretical bounds,,
+near_zero_volatility,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,statistical,population_put_call_parity,european,call_put,3.9210560861632646,3.92105608476768,1.3955845368229802e-09,8.76411627465072e-09,PASS,Paired payoff estimator,,
+near_zero_volatility,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,statistical,population_put_call_parity,arithmetic,call_put,1.9552382825553778,1.9552382829604615,-4.05083744325907e-10,4.998502692755603e-09,PASS,Paired payoff estimator,,
+near_zero_volatility,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,statistical,population_put_call_parity,geometric,call_put,1.948703078298674,1.9487030787060067,-4.073326120845877e-10,4.973323274876053e-09,PASS,Paired payoff estimator,,
+near_zero_volatility,numerical,arithmetic_geometric_average_ordering,asian,all,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,numerical,arithmetic_geometric_call_ordering,asian,call,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,numerical,arithmetic_geometric_put_ordering,asian,put,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_volatility,boundary,limiting_price_consistency,european,call,3.9210560861632646,3.92105608476768,1.3955845368229802e-09,1e-05,PASS,Approximate limiting-value check,,
+near_zero_volatility,boundary,limiting_price_consistency,european,put,0.0,0.0,0.0,1e-05,PASS,Approximate limiting-value check,,
+near_zero_volatility,boundary,limiting_price_consistency,arithmetic,call,1.9552382825553778,1.9552382829604615,4.05083744325907e-10,1e-05,PASS,Approximate limiting-value check,,
+near_zero_volatility,boundary,limiting_price_consistency,arithmetic,put,0.0,0.0,0.0,1e-05,PASS,Approximate limiting-value check,,
+near_zero_volatility,boundary,limiting_price_consistency,geometric,call,1.948703078298674,1.9487030787060067,4.073326120845877e-10,1e-05,PASS,Approximate limiting-value check,,
+near_zero_volatility,boundary,limiting_price_consistency,geometric,put,0.0,0.0,0.0,1e-05,PASS,Approximate limiting-value check,,
+near_zero_maturity,statistical,analytical_pricing_accuracy,european,call,0.0007981771206273417,0.0007979045607839907,2.7255984335098574e-07,1.0280756317371268e-05,PASS,Nominal confidence interval comparison,,
+near_zero_maturity,numerical,non_negative_payoff,european,call,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,numerical,sample_based_pricing_bounds,european,call,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,statistical,population_pricing_bounds,european,call,0.0007981771206273417,,0.0,1e-08,PASS,Lower=0.00000004; Upper=100.00000000; CI overlap with theoretical bounds,,
+near_zero_maturity,statistical,analytical_pricing_accuracy,european,put,0.0007991978684268565,0.0007978645607877866,1.3333076390699894e-06,1.0257510055907805e-05,PASS,Nominal confidence interval comparison,,
+near_zero_maturity,numerical,non_negative_payoff,european,put,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,numerical,sample_based_pricing_bounds,european,put,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,statistical,population_pricing_bounds,european,put,0.0007991978684268565,,0.0,1e-08,PASS,Lower=0.00000000; Upper=99.99999996; CI overlap with theoretical bounds,,
+near_zero_maturity,numerical,non_negative_payoff,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,numerical,sample_based_pricing_bounds,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,statistical,population_pricing_bounds,arithmetic,call,0.0007981771206273417,,0.0,1e-08,PASS,Lower=0.00000004; Upper=100.00000000; CI overlap with theoretical bounds,,
+near_zero_maturity,numerical,non_negative_payoff,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,numerical,sample_based_pricing_bounds,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,statistical,population_pricing_bounds,arithmetic,put,0.0007991978684268565,,0.0,1e-08,PASS,Lower=0.00000000; Upper=99.99999996; CI overlap with theoretical bounds,,
+near_zero_maturity,statistical,analytical_pricing_accuracy,geometric,call,0.0007981771206272551,0.000797904560798784,2.7255982847106987e-07,1.0280756317370487e-05,PASS,Nominal confidence interval comparison,,
+near_zero_maturity,numerical,non_negative_payoff,geometric,call,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,numerical,sample_based_pricing_bounds,geometric,call,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,statistical,population_pricing_bounds,geometric,call,0.0007981771206272551,,0.0,1e-08,PASS,Lower=0.00000004; Upper=100.00000000; CI overlap with theoretical bounds,,
+near_zero_maturity,statistical,analytical_pricing_accuracy,geometric,put,0.0007991978684268292,0.0007978645607670686,1.3333076597605784e-06,1.0257510055908171e-05,PASS,Nominal confidence interval comparison,,
+near_zero_maturity,numerical,non_negative_payoff,geometric,put,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,numerical,sample_based_pricing_bounds,geometric,put,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,statistical,population_pricing_bounds,geometric,put,0.0007991978684268292,,0.0,1e-08,PASS,Lower=0.00000000; Upper=99.99999996; CI overlap with theoretical bounds,,
+near_zero_maturity,numerical,pathwise_put_call_parity,european,all,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,statistical,population_put_call_parity,european,call_put,-1.020747799514773e-06,4.000000329361484e-08,-1.0607478028083877e-06,1.7576441904493296e-05,PASS,Paired payoff estimator,,
+near_zero_maturity,numerical,pathwise_put_call_parity,arithmetic,all,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,statistical,population_put_call_parity,arithmetic,call_put,-1.020747799514773e-06,4.000000329361484e-08,-1.0607478028083877e-06,1.7576441904493296e-05,PASS,Paired payoff estimator,,
+near_zero_maturity,numerical,pathwise_put_call_parity,geometric,all,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,statistical,population_put_call_parity,geometric,call_put,-1.0207477995741743e-06,4.0000045926178963e-08,-1.0607478455003533e-06,1.7576441904492656e-05,PASS,Paired payoff estimator,,
+near_zero_maturity,numerical,arithmetic_geometric_average_ordering,asian,all,4.263256414560601e-14,0.0,4.263256414560601e-14,1e-08,PASS,,,
+near_zero_maturity,numerical,arithmetic_geometric_call_ordering,asian,call,4.263256414560601e-14,0.0,4.263256414560601e-14,1e-08,PASS,,,
+near_zero_maturity,numerical,arithmetic_geometric_put_ordering,asian,put,4.263256414560601e-14,0.0,4.263256414560601e-14,1e-08,PASS,,,
+near_zero_maturity,boundary,limiting_price_consistency,european,call,0.0007981771206273417,0.0,0.0007981771206273417,0.002,PASS,Approximate limiting-value check,,
+near_zero_maturity,boundary,limiting_price_consistency,european,put,0.0007991978684268565,0.0,0.0007991978684268565,0.002,PASS,Approximate limiting-value check,,
+near_zero_maturity,boundary,limiting_price_consistency,arithmetic,call,0.0007981771206273417,0.0,0.0007981771206273417,0.002,PASS,Approximate limiting-value check,,
+near_zero_maturity,boundary,limiting_price_consistency,arithmetic,put,0.0007991978684268565,0.0,0.0007991978684268565,0.002,PASS,Approximate limiting-value check,,
+near_zero_maturity,boundary,limiting_price_consistency,geometric,call,0.0007981771206272551,0.0,0.0007981771206272551,0.002,PASS,Approximate limiting-value check,,
+near_zero_maturity,boundary,limiting_price_consistency,geometric,put,0.0007991978684268292,0.0,0.0007991978684268292,0.002,PASS,Approximate limiting-value check,,
+near_zero_maturity,numerical,single_observation_european_limit,arithmetic,call,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,numerical,single_observation_european_limit,arithmetic,put,0.0,0.0,0.0,1e-08,PASS,,,
+near_zero_maturity,numerical,single_observation_european_limit,geometric,call,8.66277535815918e-17,0.0,8.66277535815918e-17,1e-08,PASS,,,
+near_zero_maturity,numerical,single_observation_european_limit,geometric,put,2.7321894746634712e-17,0.0,2.7321894746634712e-17,1e-08,PASS,,,
