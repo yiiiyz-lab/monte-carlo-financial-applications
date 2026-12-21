@@ -1,11 +1,4 @@
 
-"""
-Project 02: Option Pricing & Hedging Risk Simulation
-
-Research visualizations for analytical option pricing,
-Monte Carlo valuation, model validation, and hedging risk.
-"""
-
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -631,7 +624,6 @@ def prepare_gbm_visualization_data():
 
     return visualization_data
 
-
 # --------------------------------------------------
 # 6. Figure 01: GBM simulated asset price paths
 # --------------------------------------------------
@@ -645,7 +637,7 @@ def plot_gbm_price_paths(visualization_data):
     fig, axes = plt.subplots(
         nrows=2,
         ncols=1,
-        figsize=(9, 8),
+        figsize=(8, 9),
         sharex=True,
         sharey=True,
     )
@@ -693,14 +685,14 @@ def plot_gbm_price_paths(visualization_data):
             data["time_grid"] * TRADING_DAYS
         )
 
-        # Empirical 90% pointwise price envelope
+        # Empirical 90% pointwise price interval
         ax.fill_between(
             trading_days,
             data["p05"],
             data["p95"],
             color=color,
             alpha=0.18,
-            label="90% pointwise empirical envelope",
+            label="90% pointwise interval",
             zorder=1,
         )
 
@@ -714,7 +706,7 @@ def plot_gbm_price_paths(visualization_data):
             zorder=2,
         )
 
-        # Percentile boundaries
+        # Lower percentile boundary
         ax.plot(
             trading_days,
             data["p05"],
@@ -725,6 +717,7 @@ def plot_gbm_price_paths(visualization_data):
             zorder=3,
         )
 
+        # Upper percentile boundary
         ax.plot(
             trading_days,
             data["p95"],
@@ -735,7 +728,7 @@ def plot_gbm_price_paths(visualization_data):
             zorder=3,
         )
 
-        # Initial price reference
+        # Initial spot price reference
         ax.axhline(
             S0,
             color=MUTED,
@@ -765,6 +758,7 @@ def plot_gbm_price_paths(visualization_data):
             zorder=5,
         )
 
+        # Terminal expected price annotation
         ax.annotate(
             f"${terminal_mean:.2f}",
             xy=(
@@ -779,8 +773,10 @@ def plot_gbm_price_paths(visualization_data):
             fontweight="bold",
         )
 
+        # Axis styling
         style_axis(ax)
 
+        # Panel title
         ax.set_title(
             f"{panel}. {measure} | "
             f"Drift = {data['drift']:.0%}",
@@ -805,6 +801,7 @@ def plot_gbm_price_paths(visualization_data):
             trading_days[-1] * 1.02,
         )
 
+        # Legend
         ax.legend(
             loc="upper left",
             fontsize=8,
@@ -812,6 +809,7 @@ def plot_gbm_price_paths(visualization_data):
             handlelength=2.5,
         )
 
+    # Shared x-axis label
     axes[-1].set_xlabel(
         "Trading Days",
         fontsize=10,
@@ -836,50 +834,37 @@ def plot_gbm_price_paths(visualization_data):
         color=TEXT,
     )
 
+    # Subtitle
     fig.text(
         0.12,
-        0.915,
+        0.921,
         (
-            f"{N_PATHS:,} paths per measure | "
-            f"Initial spot = ${S0:.0f} | "
-            f"Volatility = {VOLATILITY:.0%} | "
-            f"Horizon = {T:g} year"
+            f"{N_PATHS:,} simulated paths per measure | "
+            f"{min(200, N_PATHS)} displayed | "
+            f"Annualized volatility: {VOLATILITY:.0%}"
         ),
-        fontsize=10,
-        color=MUTED,
-    )
-
-    # Footer
-    fig.text(
-        0.12,
-        0.035,
-        (
-            f"{min(200, N_PATHS)} sampled paths per panel | "
-            "Envelope calculated from all simulated paths"
-        ),
-        fontsize=8,
+        fontsize=9,
         color=MUTED,
     )
 
     fig.text(
         0.12,
-        0.018,
-        (
-            "Common random numbers are used across "
-            "both probability measures."
-        ),
-        fontsize=8,
+        0.900,
+        "Percentile bands based on all simulated paths",
+        fontsize=9,
         color=MUTED,
     )
 
+    # Figure layout
     fig.subplots_adjust(
         left=0.12,
         right=0.95,
-        top=0.86,
-        bottom=0.11,
-        hspace=0.30,
+        top=0.85,
+        bottom=0.08,
+        hspace=0.18,
     )
 
+    # Save figure
     save_figure(
         fig,
         "01_gbm_price_paths.png",
