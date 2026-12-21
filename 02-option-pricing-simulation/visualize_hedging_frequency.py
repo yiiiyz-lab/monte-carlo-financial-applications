@@ -1,7 +1,4 @@
-"""Task 4.2: hedge-risk and turnover visualizations.
-Reads Task 4.2 CSVs; does not regenerate Monte Carlo paths.
-Run: python visualize_hedging_frequency.py
-"""
+
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")

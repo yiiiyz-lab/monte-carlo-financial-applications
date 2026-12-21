@@ -1,9 +1,3 @@
-"""Phase 4 — hedging risk research visualizations.
-
-Task 4.1 reads the dynamic delta-hedging CSVs and writes Figure 12.
-Run: python visualize_hedging.py
-No Monte Carlo paths are regenerated.
-"""
 
 from pathlib import Path
 

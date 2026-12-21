@@ -1,8 +1,9 @@
-"""Task 4.2: compare discrete delta hedging frequencies at zero cost.
+"""
+Compare discrete delta hedging frequencies at zero cost
 
 One short European call, zero dividends; shared paths within each measure.
 Physical measure (P) estimates hedging risk; Q supplies mean-zero diagnostics.
-Run from 02-option-pricing-simulation: python hedging_frequency.py
+
 """
 
 from time import perf_counter

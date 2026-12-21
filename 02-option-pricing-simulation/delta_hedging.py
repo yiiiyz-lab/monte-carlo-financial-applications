@@ -1,4 +1,5 @@
-"""Task 4.1 — self-financing dynamic delta hedging under GBM.
+"""
+Self-financing dynamic delta hedging under GBM
 
 Baseline: one short European call, daily rebalancing, zero costs/dividends.
 Physical paths measure realized hedging risk; risk-neutral paths provide a
