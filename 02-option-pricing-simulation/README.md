@@ -299,6 +299,11 @@ The standard deviation of the underlying reference price decreases
 from 21.04 for the terminal asset price to 11.93 for the arithmetic
 average and 11.81 for the geometric average.
 
+The arithmetic and geometric average price distributions nearly
+overlap because both averages are derived from the same simulated
+paths and exhibit similar means and standard deviations under
+the baseline assumptions.
+
 The arithmetic-geometric mean inequality also implies:
 
 $$
@@ -375,7 +380,7 @@ where $s_Y$ is the sample standard deviation of discounted payoffs.
 The approximate 95% confidence interval is:
 
 $$
-CI_{95\%} = \left[\hat{V}_0-1.96SE,\ \hat{V}_0+1.96SE\right]
+CI_{0.95} = \left[\hat{V}_0-1.96SE,\ \hat{V}_0+1.96SE\right]
 $$
 
 Pricing accuracy is assessed using the standardized pricing error:
@@ -711,19 +716,19 @@ Instead of sampling from the original standard normal
 distribution, a shifted proposal distribution is used:
 
 $$
-Z^{*} \sim \mathcal{N}(\theta,1)
+Z_\theta \sim \mathcal{N}(\theta,1)
 $$
 
 The likelihood ratio correcting the distribution shift is:
 
 $$
-L(Z^{*}) = \exp\left(-\theta Z^{*}+\frac{\theta^2}{2}\right)
+L(Z_\theta) = \exp\left(-\theta Z_\theta+\frac{\theta^2}{2}\right)
 $$
 
 The resulting importance sampling estimator is:
 
 $$
-\hat{V}_{\mathrm{IS}} = \frac{e^{-rT}}{N}\sum_{j=1}^{N}L(Z_j^{*})H(Z_j^{*})
+\hat{V}_{\mathrm{IS}} = \frac{e^{-rT}}{N}\sum_{j=1}^{N}L(Z_{\theta,j})H(Z_{\theta,j})
 $$
 
 The weighting adjustment preserves the original risk-neutral
