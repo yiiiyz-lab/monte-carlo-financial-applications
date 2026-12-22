@@ -1390,3 +1390,111 @@ Overall, the framework integrates derivative valuation, numerical
 efficiency, model validation, and risk analysis. The results highlight
 the importance of balancing pricing precision, hedging effectiveness,
 trading costs, and model uncertainty in derivative risk management.
+
+## Appendix — Implementation & Reproducibility
+
+### A.1 Project Structure
+
+The project is organized into modular Python scripts covering
+analytical pricing, Monte Carlo simulation, model validation,
+variance reduction, hedging risk analysis, and visualization.
+
+| Module | Description |
+|---|---|
+| `config.py` | Centralized model parameters and simulation settings |
+| `black_scholes.py` | Analytical option pricing and Greeks |
+| `gbm_simulation.py` | GBM price simulation and statistical validation |
+| `monte_carlo_pricing.py` | European Monte Carlo pricing and benchmark validation |
+| `asian_option_pricing.py` | Arithmetic and geometric Asian option pricing |
+| `pricing_consistency.py` | Cross-scenario pricing and boundary validation |
+| `convergence_analysis.py` | Convergence testing and rare-event sampling diagnostics |
+| `variance_reduction.py` | Antithetic Variates, Control Variates, and Importance Sampling |
+| `delta_hedging.py` | Dynamic delta hedging and terminal P&L analysis |
+| `hedging_frequency.py` | Rebalancing frequency and trading turnover analysis |
+| `hedging_transaction_costs.py` | Transaction cost modeling and hedging trade-offs |
+| `hedging_sensitivity.py` | Volatility, moneyness, and maturity sensitivity analysis |
+| `visualize_*.py` | Research visualization and figure generation |
+
+Additional project directories:
+
+| Directory | Description |
+|---|---|
+| `figures/` | 19 research figures |
+| `results/` | Simulation results, statistical summaries, and validation outputs |
+| `tests/` | Supplementary numerical and statistical validation scripts |
+
+### A.2 Reproducing the Results
+
+#### Environment Setup
+
+From the root directory of the repository, create a Python
+virtual environment and install the required dependencies.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cd 02-option-pricing-simulation
+```
+
+#### Option Pricing and Model Validation
+
+```bash
+python black_scholes.py
+python gbm_simulation.py
+python monte_carlo_pricing.py
+python asian_option_pricing.py
+python pricing_consistency.py
+python convergence_analysis.py
+python variance_reduction.py
+```
+
+#### Hedging Risk Analysis
+
+```bash
+python delta_hedging.py
+python hedging_frequency.py
+python hedging_transaction_costs.py
+python hedging_sensitivity.py
+```
+
+#### Supplementary Validation
+
+```bash
+PYTHONPATH=. python tests/validate_asian_pricing.py
+PYTHONPATH=. python tests/validate_convergence.py
+PYTHONPATH=. python tests/validate_variance_reduction.py
+```
+
+#### Research Visualizations
+
+```bash
+python visualize_results.py
+python visualize_variance_reduction.py
+python visualize_hedging.py
+python visualize_hedging_frequency.py
+python visualize_hedging_transaction_costs.py
+python visualize_hedging_sensitivity.py
+```
+
+Research results and figures are exported to the `results/`
+and `figures/` directories, respectively.
+
+Fixed random seeds and centralized model parameters support
+reproducibility and consistent scenario comparisons.
+Minor numerical and runtime differences may occur across
+Python versions and computing environments.
+
+### A.3 Tools & Technologies
+
+| Technology | Application |
+|---|---|
+| Python | Quantitative model development |
+| NumPy | Vectorized simulation and numerical computation |
+| pandas | Data processing and research output management |
+| SciPy | Statistical analysis and analytical pricing functions |
+| Matplotlib | Financial research visualizations |
+| Git & GitHub | Version control and research documentation |
+| GitHub Codespaces | Cloud-based development environment |
+
+**Project Status:** Completed
