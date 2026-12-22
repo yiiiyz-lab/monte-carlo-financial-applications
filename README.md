@@ -21,8 +21,26 @@ The study includes:
 
 ---
 
+### 02 | Option Pricing & Hedging Risk Simulation
+
+**Status: Completed**
+
+Developed a Python-based Monte Carlo simulation to value European and Asian options, improve numerical efficiency, and assess dynamic hedging risk.
+
+The study includes:
+
+- **Option Pricing:** European and path-dependent Asian option valuation using GBM simulation and analytical pricing benchmarks.
+- **Model Validation:** Statistical validation, pricing consistency checks, convergence testing, and rare-event sampling analysis.
+- **Variance Reduction:** Antithetic Variates, Control Variates, and Importance Sampling to improve pricing precision and simulation efficiency.
+- **Hedging Risk Analysis:** Dynamic delta hedging, rebalancing frequency, transaction costs, and sensitivity analysis across volatility, moneyness, and maturity.
+- **Research Reporting:** Comprehensive methodology, empirical findings, 19 visualizations, model limitations, and reproducibility documentation.
+
+**[View Project & Research Report →](./02-option-pricing-simulation/)**
+
+---
+
 ## Upcoming Research
 
-Additional Monte Carlo applications in quantitative finance are planned, with future projects exploring stochastic modeling, financial derivatives, and other risk management applications.
+Additional Monte Carlo applications in quantitative finance are planned, with future projects exploring stochastic modeling, quantitative risk analytics, and other practical financial applications.
 
 *More research projects coming soon.*
