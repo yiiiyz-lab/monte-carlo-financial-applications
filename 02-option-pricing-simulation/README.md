@@ -787,3 +787,606 @@ variability.
 All 25 structural and numerical validation checks passed.
 Supplementary tests also confirmed the consistency of antithetic
 pairing, control variate allocation, and likelihood weighting.
+
+## 6. Dynamic Delta Hedging & Rebalancing Risk
+
+### 6.1 Dynamic Delta Hedging Methodology
+
+Delta hedging aims to offset the first-order exposure of an
+option position to changes in the underlying asset price.
+
+This project considers a short European call position hedged
+by dynamically holding shares of the underlying asset and
+maintaining a cash account.
+
+The initial hedge position is determined by the Black-Scholes
+call Delta:
+
+$$
+\Delta_0 = \Phi(d_1)
+$$
+
+The initial cash balance is:
+
+$$
+B_0 = C_0-\Delta_0 S_0
+$$
+
+where $C_0$ is the option premium received and $\Delta_0 S_0$
+is the cost of establishing the initial stock position.
+
+At each rebalancing date, Delta is recalculated based on the
+current asset price and remaining time to maturity.
+
+The cash account evolves according to:
+
+$$
+B_i = B_{i-1}e^{r\Delta t_i}-(\Delta_i-\Delta_{i-1})S_i
+$$
+
+Stock purchases and sales are financed through the cash account,
+forming a self-financing hedging strategy in the absence of
+transaction costs.
+
+At maturity, the stock position is liquidated and the option
+payoff is settled. Terminal hedging P&L is calculated as:
+
+$$
+\Pi_T = B_{M-1}e^{r\Delta t_M}+\Delta_{M-1}S_T-\max(S_T-K,0)
+$$
+
+where $M$ is the number of simulation steps and $\Delta_{M-1}$
+is the stock position held immediately before maturity.
+
+For comparison, the terminal P&L of an unhedged short call is:
+
+$$
+\Pi_T^{\mathrm{unhedged}} = C_0e^{rT}-\max(S_T-K,0)
+$$
+
+Hedging performance is primarily evaluated under the physical
+measure, while risk-neutral simulations are used for supplementary
+statistical validation.
+
+### 6.2 Hedging Performance & Risk Assessment
+
+Hedging performance is assessed using the distribution of
+terminal P&L, including its mean, standard deviation, root mean
+squared error, Value at Risk, and Expected Shortfall.
+
+Hedging RMSE measures the deviation of terminal P&L from
+the perfect replication target of zero:
+
+$$
+RMSE = \sqrt{\frac{1}{N}\sum_{j=1}^{N}\Pi_{T,j}^{2}}
+$$
+
+Defining terminal loss as:
+
+$$
+L_T = -\Pi_T
+$$
+
+Value at Risk and Expected Shortfall are estimated at the
+95% confidence level:
+
+$$
+VaR_{0.95} = Q_{0.95}(L_T)
+$$
+
+$$
+ES_{0.95} = E[L_T \mid L_T \geq VaR_{0.95}]
+$$
+
+where $Q_{0.95}$ denotes the 95th percentile of the loss
+distribution.
+
+The baseline experiment compares an unhedged short call with
+a daily delta-hedged position under zero transaction costs.
+
+![Dynamic Delta Hedging Performance](figures/12_dynamic_delta_hedging.png)
+
+**Figure 12.** Representative underlying price paths, corresponding
+dynamic hedge positions, and terminal P&L distributions.
+
+The representative paths are selected according to their terminal
+asset price percentiles. As the underlying asset price changes,
+the hedge position adjusts to reflect changes in option Delta.
+
+| Risk Metric | Unhedged | Daily Delta Hedged |
+|---|---:|---:|
+| Mean P&L | -2.7877 | 0.0007 |
+| P&L Standard Deviation | 16.9208 | 0.4309 |
+| Hedging RMSE | 17.1487 | 0.4309 |
+| 95% VaR | 37.5392 | 0.7016 |
+| 95% Expected Shortfall | 50.9058 | 0.9898 |
+
+All results are expressed in USD per option under the physical
+measure.
+
+Daily delta hedging reduces P&L standard deviation by 97.45%
+and substantially limits downside tail losses.
+
+However, discrete rebalancing prevents perfect replication.
+Residual hedging errors remain even when the pricing model
+and volatility assumptions are correctly specified.
+
+Numerical validation confirms self-financing consistency,
+cash account reconciliation, and pathwise hedging identities.
+Risk-neutral mean P&L also passes the baseline statistical test.
+
+### 6.3 Rebalancing Frequency & Trading Turnover
+
+The frequency of hedge adjustments determines how closely
+a discrete strategy approximates continuous delta hedging.
+
+Six strategies are compared under identical simulated market paths:
+
+| Strategy | Rebalancing Interval | Pre-Maturity Rebalances |
+|---|---:|---:|
+| Unhedged | N/A | 0 |
+| Static Hedge | Initial Delta only | 0 |
+| Monthly | 21 trading days | 11 |
+| Biweekly | 10 trading days | 25 |
+| Weekly | 5 trading days | 50 |
+| Daily | 1 trading day | 251 |
+
+The rebalance counts exclude the establishment of the initial
+hedge and maturity liquidation.
+
+![Rebalancing Frequency and Hedging Risk](figures/13_rebalancing_frequency_risk.png)
+
+**Figure 13.** Terminal P&L distributions and risk metrics
+across different rebalancing frequencies.
+
+More frequent rebalancing produces narrower P&L distributions
+and lower hedging risk across the tested zero-cost scenarios.
+
+However, improved hedging precision requires additional trading
+activity.
+
+Cumulative rebalancing turnover is defined as the absolute
+dollar notional of stock transactions:
+
+$$
+U = \sum_{i \in \mathcal{R}} S_i|\Delta_i-\Delta_{i-1}|
+$$
+
+where $\mathcal{R}$ denotes the scheduled internal
+rebalancing dates. Opening and closing transactions
+are excluded from this turnover measure.
+
+![Hedging Precision vs. Trading Turnover](figures/14_hedging_precision_turnover.png)
+
+**Figure 14.** Relationship between hedging RMSE and cumulative
+rebalancing turnover.
+
+| Hedging Strategy | Hedging RMSE | Mean Trading Turnover |
+|---|---:|---:|
+| Static Hedge | 6.2047 | 0.00 |
+| Monthly | 1.9218 | 100.37 |
+| Biweekly | 1.3232 | 156.29 |
+| Weekly | 0.9532 | 218.36 |
+| Daily | 0.4309 | 484.91 |
+
+The results demonstrate a trade-off between hedging precision
+and trading activity.
+
+While daily rebalancing provides the lowest hedging error
+among the tested zero-cost strategies, it also requires the
+highest cumulative turnover.
+
+The additional trading activity motivates the incorporation
+of transaction costs in the following section.
+
+## 7. Transaction Costs & Hedging Trade-offs
+
+### 7.1 Transaction Cost Modeling
+
+Continuous or frequent delta hedging may improve replication
+accuracy but introduces additional trading costs in practice.
+
+This project assumes proportional transaction costs applied to
+the absolute dollar notional of each stock transaction.
+
+Six transaction cost levels are considered:
+
+| Cost (bps per trade) | Transaction Cost Rate |
+|---:|---:|
+| 0 | 0.00% |
+| 1 | 0.01% |
+| 5 | 0.05% |
+| 10 | 0.10% |
+| 25 | 0.25% |
+| 50 | 0.50% |
+
+Transaction costs are incurred at three stages:
+
+- Initial hedge establishment
+- Internal hedge rebalancing
+- Maturity liquidation
+
+Each transaction cost is accumulated to maturity using the
+risk-free rate to ensure consistent P&L measurement.
+
+The total transaction cost at maturity is:
+
+$$
+TC_T = c\left[|\Delta_0|S_0e^{rT}+\sum_{i\in\mathcal{R}}S_i|\Delta_i-\Delta_{i-}|e^{r(T-t_i)}+|\Delta_{\mathrm{last}}|S_T\right]
+$$
+
+where $c$ is the proportional transaction cost rate,
+$\mathcal{R}$ contains the internal rebalancing dates,
+and $\Delta_{i-}$ is the stock position immediately before
+rebalancing.
+
+Net terminal hedging P&L is:
+
+$$
+\Pi_T^{\mathrm{net}} = \Pi_T^{\mathrm{gross}}-TC_T
+$$
+
+Transaction costs affect the cash account but do not change
+the underlying Black-Scholes Delta hedging rule.
+
+### 7.2 Transaction Cost Impact on Hedging P&L
+
+Higher transaction costs reduce net hedging P&L and may
+increase deviations from the zero-P&L replication target.
+
+![Transaction Cost Impact](figures/15_transaction_cost_impact.png)
+
+**Figure 15.** Transaction cost impact on daily hedging P&L
+distributions and terminal cost decomposition.
+
+Increasing transaction costs shifts the net P&L distribution
+toward negative outcomes. The impact becomes more pronounced
+for strategies with greater trading turnover.
+
+The following table compares hedging performance at a
+transaction cost of 10 bps per stock trade.
+
+| Strategy | Mean Terminal Cost | Mean Net P&L | Net RMSE | Net 95% ES |
+|---|---:|---:|---:|---:|
+| Static Hedge | 0.1313 | -0.2756 | 6.2143 | 16.6487 |
+| Monthly | 0.2409 | -0.2405 | 1.9514 | 4.8339 |
+| Biweekly | 0.2986 | -0.3018 | 1.3712 | 3.4605 |
+| Weekly | 0.3620 | -0.3664 | 1.0367 | 2.6885 |
+| Daily | 0.6340 | -0.6333 | 0.7934 | 1.8500 |
+
+All results are expressed in USD per option under the
+physical measure.
+
+Daily hedging incurs the highest average transaction cost.
+Nevertheless, at 10 bps, the improvement in hedging precision
+still results in the lowest net RMSE and Expected Shortfall
+among the tested strategies.
+
+### 7.3 Hedging Frequency-Cost Trade-off
+
+As transaction costs increase, the benefits of frequent
+rebalancing must be evaluated against the associated
+trading expenses.
+
+The following heatmap compares net hedging RMSE across
+rebalancing frequencies and transaction cost assumptions.
+
+![Hedging Frequency-Cost Trade-off](figures/16_hedging_frequency_cost_heatmap.png)
+
+**Figure 16.** Net hedging RMSE across transaction cost levels
+and rebalancing frequencies.
+
+Daily hedging produces the lowest net RMSE at the tested
+cost levels from 0 to 10 bps. At 25 bps, weekly hedging
+produces a lower net RMSE, while biweekly hedging performs
+best at 50 bps among the tested strategies.
+
+These results illustrate how transaction costs can change
+the relative effectiveness of different hedging frequencies.
+
+### 7.4 Risk Metric-Dependent Strategy Comparison
+
+Hedging strategies can be evaluated using different risk
+objectives.
+
+Net RMSE measures the overall deviation of net P&L
+from zero, while Expected Shortfall focuses on adverse
+tail outcomes.
+
+![Hedging Strategy Comparison](figures/17_hedging_strategy_cost_comparison.png)
+
+**Figure 17.** Comparison of net RMSE and 95% Expected Shortfall
+across transaction cost scenarios.
+
+Selected results for the lowest observed risk metrics
+are summarized below.
+
+| Transaction Cost | Lowest RMSE Strategy | Net RMSE | Lowest ES Strategy | Net 95% ES |
+|---:|---|---:|---|---:|
+| 0 bps | Daily | 0.4309 | Daily | 0.9898 |
+| 10 bps | Daily | 0.7934 | Daily | 1.8500 |
+| 25 bps | Weekly | 1.3582 | Daily | 3.2098 |
+| 50 bps | Biweekly | 2.0703 | Weekly | 4.6135 |
+
+At 25 bps, weekly hedging minimizes net RMSE among
+the tested strategies, while daily hedging continues
+to produce the lowest Expected Shortfall.
+
+This difference demonstrates that hedging strategy effectiveness
+depends on both transaction costs and the selected risk objective.
+
+The reported minima are conditional on the tested rebalancing
+schedules, transaction cost levels, and model assumptions.
+They do not represent globally optimized hedging strategies.
+
+The validation framework includes 546 numerical, 14 cross-file,
+6 statistical, and 4 structural checks, totaling 570.
+
+All checks passed, supporting the consistency of transaction
+cost modeling and net hedging risk estimation.
+
+## 8. Hedging Risk Sensitivity Analysis
+
+### 8.1 Sensitivity Analysis Design
+
+Hedging performance depends on both market conditions
+and model assumptions.
+
+A one-factor-at-a-time sensitivity analysis is conducted
+to examine four key risk dimensions.
+
+| Risk Dimension | Tested Scenarios |
+|---|---|
+| Realized Volatility | 10%, 15%, 20%, 25%, 30% |
+| Hedging Volatility | 10%, 15%, 20%, 25%, 30% |
+| Strike Price | USD 80, 90, 100, 110, 120 |
+| Time to Maturity | 1, 3, 6, 12 months |
+
+Daily delta hedging is maintained across all scenarios,
+with transaction costs of 0 and 10 bps per stock trade.
+
+Common random numbers are used to improve comparability
+across scenarios.
+
+The analysis distinguishes between three volatility assumptions:
+
+| Volatility | Definition |
+|---|---|
+| Realized Volatility | Volatility of the simulated asset price process |
+| Pricing Volatility | Volatility used to determine the initial option premium |
+| Hedging Volatility | Volatility used to calculate dynamic Black-Scholes Delta |
+
+The initial pricing volatility remains fixed at 20%
+throughout the volatility sensitivity experiments.
+
+Option premiums are recalculated when strike price or
+time to maturity changes.
+
+### 8.2 Volatility Mismatch & Hedging Model Risk
+
+Volatility mismatch is examined from two perspectives:
+changes in realized volatility and misspecification of
+hedging volatility.
+
+![Volatility Mismatch and Hedging Risk](figures/18_volatility_mismatch_hedging_risk.png)
+
+**Figure 18.** Sensitivity of hedging P&L, RMSE, and
+Expected Shortfall to volatility assumptions.
+
+#### Realized Volatility Sensitivity
+
+Realized volatility is varied while both pricing and
+hedging volatility remain fixed at 20%.
+
+| Realized Volatility | Mean Gross P&L | Gross RMSE | 95% ES |
+|---:|---:|---:|---:|
+| 10% | 3.6723 | 3.8361 | -1.6425 |
+| 15% | 1.9171 | 2.0547 | -0.6335 |
+| 20% | 0.0007 | 0.4309 | 0.9898 |
+| 25% | -1.9719 | 2.2107 | 4.3799 |
+| 30% | -3.9641 | 4.4046 | 8.2516 |
+
+Results are expressed in USD per option under the
+physical measure, excluding transaction costs.
+
+When realized volatility exceeds the pricing volatility,
+the short call position experiences negative average
+hedging P&L and greater downside risk.
+
+This reflects the residual volatility exposure of a
+delta-hedged short option position.
+
+Negative Expected Shortfall values indicate that the
+average P&L within the worst 5% of outcomes remains positive.
+
+#### Hedging Volatility Sensitivity
+
+Hedging volatility is varied while realized volatility
+and initial pricing volatility remain fixed at 20%.
+
+This design isolates the effect of volatility
+misspecification in the Delta calculation without
+changing the initial option premium.
+
+| Hedging Volatility | Gross RMSE | Net RMSE (10 bps) | Net 95% ES (10 bps) |
+|---:|---:|---:|---:|
+| 10% | 2.1091 | 2.5278 | 5.9950 |
+| 15% | 0.9789 | 1.3687 | 3.3779 |
+| 20% | 0.4309 | 0.7934 | 1.8500 |
+| 25% | 0.8014 | 0.9275 | 1.7923 |
+| 30% | 1.2816 | 1.3228 | 2.7674 |
+
+Underestimating hedging volatility from 20% to 10%
+increases zero-cost hedging RMSE by approximately 4.89 times.
+
+These results demonstrate that accurate initial option
+pricing does not guarantee effective hedging when model
+parameters are misspecified.
+
+Transaction costs further influence the relationship
+between hedging volatility and risk. The lowest RMSE
+and Expected Shortfall do not necessarily occur under
+the same volatility assumption.
+
+### 8.3 Moneyness & Maturity Sensitivity
+
+Hedging risk is further examined across different
+strike prices and maturities.
+
+Option moneyness is defined as:
+
+$$
+\mathrm{Moneyness} = \frac{S_0}{K}
+$$
+
+Since option premiums vary substantially across contracts,
+hedging performance is evaluated using both absolute
+and relative hedging error.
+
+Relative hedging error is defined as:
+
+$$
+RMSE_{\mathrm{relative}} = \frac{RMSE_{\mathrm{net}}}{C_0}
+$$
+
+where $C_0$ is the initial call premium.
+
+![Moneyness and Maturity Sensitivity](figures/19_moneyness_maturity_sensitivity.png)
+
+**Figure 19.** Absolute and premium-normalized hedging
+errors across strike prices and option maturities.
+
+#### Moneyness Sensitivity
+
+Under the tested market assumptions, absolute hedging
+errors are generally higher for near-the-money and
+out-of-the-money calls than for deeper in-the-money calls.
+
+Premium-normalized hedging errors increase substantially
+as the strike price rises.
+
+At zero transaction costs, relative hedging RMSE increases
+from approximately 0.84% at a strike of USD 80 to 15.11%
+at a strike of USD 120.
+
+This highlights the importance of evaluating hedging risk
+relative to the economic value of the option.
+
+#### Maturity Sensitivity
+
+Under zero transaction costs, absolute hedging RMSE
+remains close to USD 0.43 across the four tested maturities.
+
+With transaction costs, longer maturities experience
+higher cumulative trading expenses and net hedging RMSE.
+
+However, relative hedging error decreases with maturity
+because longer-dated options have higher initial premiums
+under the baseline assumptions.
+
+| Maturity | Gross RMSE | Net RMSE (10 bps) | Relative Net RMSE (10 bps) |
+|---|---:|---:|---:|
+| 1 Month | 0.4280 | 0.5090 | 20.61% |
+| 3 Months | 0.4339 | 0.5822 | 12.98% |
+| 6 Months | 0.4344 | 0.6658 | 10.05% |
+| 12 Months | 0.4309 | 0.7934 | 7.99% |
+
+The results demonstrate that absolute and relative
+risk measures can provide different perspectives
+on hedging performance.
+
+### 8.4 Model Validation
+
+When realized volatility differs from pricing volatility,
+the theoretical expected gross hedging P&L under the
+risk-neutral measure is no longer necessarily zero.
+
+In the absence of transaction costs, it is given by:
+
+$$
+E_Q[\Pi_T^{\mathrm{gross}}] = (C_{\mathrm{trade}}-C_{\mathrm{fair}})e^{rT}
+$$
+
+where $C_{\mathrm{trade}}$ is the initial option premium
+and $C_{\mathrm{fair}}$ is the theoretical option price
+calculated using the volatility of the simulated price process.
+
+This adjustment distinguishes initial pricing differences
+from hedging model errors when evaluating risk-neutral
+P&L consistency.
+
+The validation framework includes 618 numerical,
+2 cross-file, 16 statistical, and 6 structural checks,
+totaling 642.
+
+| Validation Category | PASS | REVIEW |
+|---|---:|---:|
+| Numerical | 618 | 0 |
+| Cross-file | 2 | 0 |
+| Statistical | 15 | 1 |
+| Structural | 6 | 0 |
+| Total | 641 | 1 |
+
+All numerical, cross-file, and structural checks passed.
+
+One risk-neutral statistical test for the three-month
+option produced a Z-score of approximately 2.12 and was
+classified as REVIEW.
+
+This result is retained as a statistical diagnostic
+rather than treated as a numerical implementation failure.
+
+## 9. Model Limitations & Potential Enhancements
+
+The framework provides a structured approach to option valuation,
+statistical validation, variance reduction, and hedging risk
+assessment. However, several assumptions limit its ability to
+capture more complex market dynamics.
+
+| Model Limitation | Potential Enhancement |
+|---|---|
+| GBM assumes constant volatility and lognormal asset prices. | Incorporate stochastic volatility, jump-diffusion, or fat-tailed return models. |
+| Market parameters are based on hypothetical assumptions rather than calibrated market data. | Calibrate model parameters using historical returns and observed option prices. |
+| Hedging experiments focus on single-asset European call positions. | Extend the framework to multi-option portfolios and Gamma or Vega hedging. |
+| Transaction costs are proportional to traded notional. | Incorporate bid-ask spreads, slippage, liquidity constraints, and market impact. |
+| Hedging follows predetermined rebalancing schedules. | Explore adaptive hedging rules and state-dependent rebalancing strategies. |
+| Sensitivity analysis varies one factor at a time. | Conduct multi-factor stress testing and examine interactions between risk drivers. |
+
+The analytical benchmarks, numerical validation, and convergence
+analysis support the internal consistency of the simulation
+framework. However, these tests do not establish its predictive
+accuracy under actual market conditions.
+
+Further development could focus on empirical validation and
+more realistic market dynamics.
+
+## 10. Conclusion
+
+This project demonstrates the application of Monte Carlo simulation
+to European and Asian option valuation, computational efficiency,
+and dynamic hedging risk assessment.
+
+The main research findings are summarized as follows:
+
+- **Option Pricing:** Monte Carlo estimates show close agreement with
+  analytical benchmarks. Path-dependent Asian option valuation
+  demonstrates the flexibility of simulation-based pricing methods.
+
+- **Model Reliability and Computational Efficiency:** Statistical
+  validation and convergence analysis support the reliability of
+  pricing estimates under the tested assumptions. Control Variates
+  reduce standard errors by over 97% for arithmetic Asian options,
+  while Importance Sampling achieves an estimated variance reduction
+  ratio of approximately 852 for the tested rare-event contract.
+
+- **Hedging Risk Management:** Daily delta hedging reduces short-call
+  P&L volatility by 97.45% under zero transaction costs in the baseline
+  physical-measure experiment. However, transaction costs alter the
+  relative effectiveness of rebalancing strategies, while volatility
+  misspecification and contract characteristics introduce additional
+  hedging risk.
+
+Overall, the framework integrates derivative valuation, numerical
+efficiency, model validation, and risk analysis. The results highlight
+the importance of balancing pricing precision, hedging effectiveness,
+trading costs, and model uncertainty in derivative risk management.
